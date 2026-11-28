@@ -1,8 +1,9 @@
 """Run or create Advent of Code solutions.
 
 Usage:
-    aoc.py day YEAR DAY              Run YEAR/day_NN.*, downloading its input first if needed.
-    aoc.py new YEAR DAY [--lang ts]  Create YEAR/day_NN.{py,ts} from templates/.
+    aoc.py day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
+    aoc.py day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
+    aoc.py new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
 """
 
 import os
@@ -12,7 +13,9 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 from aocd import get_data
+from aocd.examples import Example
 from aocd.exceptions import AocdError
+from aocd.models import Puzzle
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INPUTS_DIR = REPO_ROOT / "inputs"
@@ -21,30 +24,23 @@ TEMPLATES_DIR = REPO_ROOT / "templates"
 RUNNERS: dict[str, list[str]] = {
     ".py": [sys.executable],
     ".ts": ["pnpm", "tsx"],
-    ".js": ["pnpm", "tsx"],
+    ".js": ["node"],
 }
 
 
 class AocError(Exception):
-    """An error that ``main`` prints as a one-line message instead of a traceback."""
+    pass
 
 
 def day_name(day: int) -> str:
-    """Return a day's file name without the extension, e.g. ``day_05`` for day 5."""
     return f"day_{day:02}"
 
 
 def existing_solutions(year: int, day: int) -> list[Path]:
-    """Return every solution file for a day, in any language."""
     return sorted((REPO_ROOT / str(year)).glob(f"{day_name(day)}.*"))
 
 
 def find_solution(year: int, day: int) -> Path:
-    """Return the one solution file for a day.
-
-    Raises:
-        AocError: If the day has no solution file, or more than one.
-    """
     solutions = existing_solutions(year, day)
     if not solutions:
         raise AocError(f"no solution file for {year}/{day_name(day)}")
@@ -57,11 +53,6 @@ def find_solution(year: int, day: int) -> Path:
 
 
 def ensure_input(year: int, day: int) -> Path:
-    """Return the path to a day's puzzle input, downloading it if missing.
-
-    If the download fails, for example because the session cookie is invalid or the
-    puzzle is not unlocked yet, no input file is created.
-    """
     input_path = INPUTS_DIR / str(year) / f"{day_name(day)}.txt"
     if not input_path.exists():
         try:
@@ -75,18 +66,42 @@ def ensure_input(year: int, day: int) -> Path:
     return input_path
 
 
-def run_day(year: int, day: int) -> int:
-    """Run a day's solution with ``AOC_INPUT`` set to its input file's path, and return its exit code.
-
-    Raises:
-        AocError: If the day has no solution file, more than one, or one whose extension has no entry in ``RUNNERS``.
+def download_example(year: int, day: int, number: int) -> tuple[Path, Example]:
+    """aocd-example-parser has a table of where the example is on each puzzle's page.
+    For puzzles missing from that table, such as ones released after the installed
+    version, it guesses, so the example can be wrong or missing. The part 2 example
+    only appears once part 1 is solved.
     """
+    try:
+        examples = Puzzle(year=year, day=day).examples
+    except AocdError as error:
+        raise AocError(
+            f"could not download {year}/{day_name(day)} examples: {error}"
+        ) from error
+    if not 1 <= number <= len(examples):
+        raise AocError(
+            f"{year}/{day_name(day)} has {len(examples)} examples, not {number}"
+        )
+
+    example = examples[number - 1]
+    path = INPUTS_DIR / str(year) / f"{day_name(day)}.example_{number}.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(example.input_data)
+    return path, example
+
+
+def run_day(year: int, day: int, example_number: int | None) -> int:
     solution = find_solution(year, day)
     runner = RUNNERS.get(solution.suffix)
     if runner is None:
         raise AocError(f"no runner for {solution.suffix} files")
 
-    input_path = ensure_input(year, day)
+    example = None
+    if example_number is None:
+        input_path = ensure_input(year, day)
+    else:
+        input_path, example = download_example(year, day, example_number)
+
     # The command is a RUNNERS entry plus a solution file found in this repo.
     completed = subprocess.run(  # noqa: S603
         [*runner, str(solution)],
@@ -94,15 +109,13 @@ def run_day(year: int, day: int) -> int:
         env={**os.environ, "AOC_INPUT": str(input_path)},
         check=False,
     )
+    if example is not None:
+        print(f"[EXPECTED 1] -  {example.answer_a or 'unknown'}")
+        print(f"[EXPECTED 2] -  {example.answer_b or 'unknown'}")
     return completed.returncode
 
 
 def new_day(year: int, day: int, lang: str) -> Path:
-    """Create a day's solution file from ``templates/day.<lang>`` and return its path.
-
-    Raises:
-        AocError: If the day already has a solution file in any language.
-    """
     existing = existing_solutions(year, day)
     if existing:
         raise AocError(f"{existing[0].relative_to(REPO_ROOT)} already exists")
@@ -115,14 +128,23 @@ def new_day(year: int, day: int, lang: str) -> Path:
 
 
 def build_parser() -> ArgumentParser:
-    """Build the parser for the ``day`` and ``new`` subcommands."""
     puzzle_args = ArgumentParser(add_help=False)
     puzzle_args.add_argument("year", type=int)
     puzzle_args.add_argument("day", type=int)
 
     parser = ArgumentParser(description="Run or create Advent of Code solutions.")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("day", parents=[puzzle_args], help="run a day's solution")
+    day_command = commands.add_parser(
+        "day", parents=[puzzle_args], help="run a day's solution"
+    )
+    day_command.add_argument(
+        "--example",
+        type=int,
+        nargs="?",
+        const=1,
+        metavar="N",
+        help="run on example N (default 1) from the puzzle page",
+    )
     new_command = commands.add_parser(
         "new", parents=[puzzle_args], help="create a day from a template"
     )
@@ -131,11 +153,10 @@ def build_parser() -> ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Parse arguments, run the chosen command, and return the exit code."""
     args = build_parser().parse_args(argv)
     try:
         if args.command == "day":
-            return run_day(args.year, args.day)
+            return run_day(args.year, args.day, args.example)
         solution = new_day(args.year, args.day, args.lang)
     except AocError as error:
         print(f"error: {error}", file=sys.stderr)
