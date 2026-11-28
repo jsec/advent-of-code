@@ -1,4 +1,4 @@
-import { getSplitInput } from './utils/input.js';
+import { getSplitInput } from './utils/input.ts';
 
 interface Axis {
   x: number;

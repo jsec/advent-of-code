@@ -1,5 +1,5 @@
-import { getInputMatrix } from './utils/input.js';
-import { Matrix } from './utils/matrix.js';
+import { getInputMatrix } from './utils/input.ts';
+import { Matrix } from './utils/matrix.ts';
 
 type Direction = 'down' | 'left' | 'right' | 'up';
 
@@ -35,7 +35,9 @@ const directions: Record<string, Vector> = {
 /// PART 1 ///
 const p1 = () => {
   const matrix = new Matrix(getInputMatrix);
-  let [y, x] = matrix.find('^');
+  const start = matrix.find('^');
+  let y = start.x;
+  let x = start.y;
   let vector = directions['up']!;
 
   const visited = new Set<string>();
@@ -72,7 +74,9 @@ console.log('P1:', p1Visited.size);
 const p2 = (visited: Set<string>) => {
   const isLoop = (obsY: number, obsX: number) => {
     const matrix = new Matrix(getInputMatrix);
-    let [y, x] = matrix.find('^');
+    const start = matrix.find('^');
+    let y = start.x;
+    let x = start.y;
     matrix.set(obsY, obsX, '#');
     let vector = directions['up']!;
 

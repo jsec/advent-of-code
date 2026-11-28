@@ -1,8 +1,8 @@
-import type { Coordinate } from './utils/types.js';
+import type { Coordinate } from './utils/types.ts';
 
-import { getSplitInput } from './utils/input.js';
-import { Matrix } from './utils/matrix.js';
-import { StringSet } from './utils/string-set.js';
+import { getSplitInput } from './utils/input.ts';
+import { Matrix } from './utils/matrix.ts';
+import { StringSet } from './utils/string-set.ts';
 
 const moveMap: Record<string, Coordinate> = {
   '<': { x: 0, y: -1 },

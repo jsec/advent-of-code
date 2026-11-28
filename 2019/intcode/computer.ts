@@ -1,34 +1,36 @@
 type OutputCallback = (value: number) => unknown;
 
 interface Instruction {
-  op: Operation,
-  opcode: Opcode,
-  params: number[],
+  op: Operation;
+  opcode: Opcode;
+  params: number[];
 }
 
 interface Operation {
-  exec: (...arguments_: number[]) => void,
-  name: string,
-  params: number,
-  persist: boolean,
+  exec: (...arguments_: number[]) => void;
+  name: string;
+  params: number;
+  persist: boolean;
 }
 
-enum Mode {
-  Immediate = '1',
-  Position = '0',
-}
+const Mode = {
+  Immediate: '1',
+  Position: '0',
+} as const;
 
-enum Opcode {
-  ADD = '01',
-  EQ = '08',
-  IN = '03',
-  JMPF = '06',
-  JMPT = '05',
-  LT = '07',
-  MUL = '02',
-  OUT = '04',
-  TERM = '99',
-}
+const Opcode = {
+  ADD: '01',
+  EQ: '08',
+  IN: '03',
+  JMPF: '06',
+  JMPT: '05',
+  LT: '07',
+  MUL: '02',
+  OUT: '04',
+  TERM: '99',
+} as const;
+
+type Opcode = (typeof Opcode)[keyof typeof Opcode];
 
 export class Computer {
   private inputs: number[];
@@ -155,11 +157,8 @@ export class Computer {
 
     console.log('value:', value);
 
-    const modes = value
-      .padStart(op.params + 2, '0')
-      .slice(0, -2)
-      .split('')
-      .reverse();
+    const modeDigits = value.padStart(op.params + 2, '0').slice(0, -2);
+    const modes = [...modeDigits].reverse();
 
     const parameters = this.memory
       .slice(this.pointer, this.pointer + op.params)
@@ -189,7 +188,7 @@ export class Computer {
   }
 
   load(program: number[]): this {
-    this.memory = [ ...program ];
+    this.memory = [...program];
     return this;
   }
 
@@ -207,7 +206,7 @@ export class Computer {
       return this;
     }
 
-    this.originalProgram = [ ...this.memory ];
+    this.originalProgram = [...this.memory];
     this.pointer = 0;
 
     let inst = this.getInstruction();

@@ -1,2 +1,2 @@
-export * from './grid'
-export * from './position'
+export * from './grid.ts';
+export * from './position.ts';

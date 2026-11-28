@@ -1,5 +1,5 @@
-import { getSplitInput } from './utils/input.js';
-import { numberOfDigits } from './utils/number.js';
+import { getSplitInput } from './utils/input.ts';
+import { numberOfDigits } from './utils/number.ts';
 
 const cache = Array.from({ length: 76 }).map(() => new Map<number, number>());
 
@@ -28,8 +28,8 @@ const run = (stone: number, iteration: number): number => {
   const result = iteration === 1
     ? blink(stone).length
     : blink(stone)
-      .map(stone => run(stone, iteration - 1))
-      .reduce((left, right) => left! + right!);
+        .map(stone => run(stone, iteration - 1))
+        .reduce((left, right) => left! + right!);
 
   cache[iteration]!.set(stone, result);
 

@@ -1,12 +1,12 @@
-import { getSplitInput } from './util/input'
+import { getSplitInput } from './util/input.ts';
 
-let cardScores = {
+let cardScores: Record<string, number> = {
   X: 1,
   Y: 2,
   Z: 3,
-}
+};
 
-let strategyMap = {
+let strategyMap: Record<string, Record<string, number>> = {
   X: {
     A: 3,
     B: 0,
@@ -22,23 +22,23 @@ let strategyMap = {
     B: 6,
     C: 3,
   },
-}
+};
 
-const cards = getSplitInput().map(line => line.split(' '))
+const cards = getSplitInput().map(line => line.split(' '));
 
 const calculate = (cards: string[][]) => {
   return cards
-    .map(cards => cardScores[cards[1]] + strategyMap[cards[1]][cards[0]])
-    .reduce((acc, curr) => acc + curr, 0)
-}
+    .map(([opponent = '', mine = '']) => (cardScores[mine] ?? 0) + (strategyMap[mine]?.[opponent] ?? 0))
+    .reduce((acc, curr) => acc + curr, 0);
+};
 
-console.log('P1:', calculate(cards))
+console.log('P1:', calculate(cards));
 
 cardScores = {
   X: 0,
   Y: 3,
   Z: 6,
-}
+};
 
 strategyMap = {
   X: {
@@ -56,6 +56,6 @@ strategyMap = {
     B: 3,
     C: 1,
   },
-}
+};
 
-console.log('P2:', calculate(cards))
+console.log('P2:', calculate(cards));

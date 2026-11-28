@@ -1,9 +1,9 @@
-import { pairwise } from './util/array';
-import { getInput } from './util/input';
-import { range } from './util/loop';
+import { pairwise } from './util/array.ts';
+import { getInput } from './util/input.ts';
+import { range } from './util/loop.ts';
 
 const isValid = (password: string, p2 = false): boolean => {
-  const pairs = pairwise(password.split('').map(p => Number.parseInt(p)));
+  const pairs = pairwise([...password].map(p => Number.parseInt(p)));
 
   let hasRepeating = false;
 

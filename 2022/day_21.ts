@@ -1,25 +1,30 @@
-import { getInputLines } from './util/input'
+import { getInputLines } from './util/input.ts';
 
-const monkeys = getInputLines()
-  .map(line => line.split(': '))
-  .reduce((a, c) => {
-    a[c[0]] = c[1]
-    return a
-  }, {})
+const monkeys: Record<string, string> = {};
 
-const getValue = (name: string, p2 = false) => {
-  const value = monkeys[name] as string
+for (const line of getInputLines()) {
+  const [name, job] = line.split(': ');
 
-  if (!isNaN(+Number(value))) {
-    return value
+  if (!name || !job) {
+    continue;
   }
 
-  const others = value.split(' ')
-  const first = others[0]
-  const second = others[2]
-
-  const expression = value.replace(first!, getValue(first!)).replace(second!, getValue(second!))
-  return eval(expression)
+  monkeys[name] = job;
 }
 
-console.log('P1:', getValue('root'))
+const getValue = (name: string): string => {
+  const value = monkeys[name] as string;
+
+  if (!Number.isNaN(Number(value))) {
+    return value;
+  }
+
+  const others = value.split(' ');
+  const first = others[0];
+  const second = others[2];
+
+  const expression = value.replace(first!, getValue(first!)).replace(second!, getValue(second!));
+  return eval(expression);
+};
+
+console.log('P1:', getValue('root'));

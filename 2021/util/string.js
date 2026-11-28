@@ -1,15 +1,14 @@
-const areCharsUnique = value => {
-  return new Set(value).size === value.length
-}
+const { countBy } = require('es-toolkit');
 
-const charCount = value => {
-  return value.split('').reduce((a, c) => {
-    a[c] = (a[c] || 0) + 1
-    return a
-  }, {})
-}
+const areCharsUnique = (value) => {
+  return new Set(value).size === value.length;
+};
+
+const charCount = (value) => {
+  return countBy([...value], char => char);
+};
 
 module.exports = {
   areCharsUnique,
   charCount,
-}
+};

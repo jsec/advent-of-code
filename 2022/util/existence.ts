@@ -1,1 +1,1 @@
-export const isNotDefined = (value: unknown) => value === undefined || value === null
+export const isNotDefined = (value: unknown) => value === undefined || value === null;

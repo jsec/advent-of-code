@@ -1,5 +1,5 @@
-import { getInputLines } from './utils/input.js';
-import { sum } from './utils/math.js';
+import { getInputLines } from './utils/input.ts';
+import { sum } from './utils/math.ts';
 
 interface Equation {
   numbers: number[];

@@ -1,39 +1,39 @@
-const { getSplitInput } = require('./util/input')
+const { getSplitInput } = require('./util/input');
 
-const input = getSplitInput().map(i => parseInt(i))
+const input = getSplitInput().map(i => Number.parseInt(i));
 
-let changed = 0
-let previous = input[0]
+let changed = 0;
+let previous = input[0];
 
 for (const current of input) {
   if (current > previous) {
-    changed += 1
+    changed += 1;
   }
-  previous = current
+  previous = current;
 }
 
-console.log('P1:', changed)
+console.log('P1:', changed);
 
 const slidingWindow = (arr, chunk) => {
-  let previous = 0
-  let current = 0
-  let count = 0
+  let previous = 0;
+  let current = 0;
+  let count = 0;
 
   for (let i = 0; i < chunk; i++) {
-    previous += arr[i]
+    previous += arr[i];
   }
 
-  current = previous
+  current = previous;
   for (let i = chunk; i < arr.length; i++) {
-    current = current - arr[i - chunk] + arr[i]
+    current = current - arr[i - chunk] + arr[i];
     if (current > previous) {
-      count += 1
+      count += 1;
     }
 
-    previous = current
+    previous = current;
   }
 
-  return count
-}
+  return count;
+};
 
-console.log('P2:', slidingWindow(input, 3))
+console.log('P2:', slidingWindow(input, 3));

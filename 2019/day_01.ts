@@ -1,5 +1,5 @@
-import { sum } from './util/array';
-import { getInputLines } from './util/input';
+import { sum } from './util/array.ts';
+import { getInputLines } from './util/input.ts';
 
 const calculateFuel = (mass: number, p2 = false) => {
   if (!p2) {

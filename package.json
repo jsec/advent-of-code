@@ -1,6 +1,10 @@
 {
   "name": "advent-of-code",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "dependencies": {
     "combinatorial-generators": "^1.1.2",
     "dayjs": "^1.11.23",
@@ -24,8 +28,5 @@
   },
   "imports": {
     "#lib/*": "./lib/ts/*.ts"
-  },
-  "scripts": {
-    "lint": "eslint lib/ts"
   }
 }

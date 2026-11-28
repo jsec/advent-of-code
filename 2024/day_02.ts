@@ -1,5 +1,5 @@
-import { areEqualArrays, sortArray } from './utils/array.js';
-import { getInputLines } from './utils/input.js';
+import { areEqualArrays, sortArray } from './utils/array.ts';
+import { getInputLines } from './utils/input.ts';
 
 const validateReport = (report: number[]) => {
   if (!areEqualArrays(report, sortArray(report)) && !areEqualArrays(report, sortArray(report, false))) {

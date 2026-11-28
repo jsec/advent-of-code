@@ -1,8 +1,8 @@
-import type { Coordinate } from './utils/types.js';
+import type { Coordinate } from './utils/types.ts';
 
-import { getInputMatrix } from './utils/input.js';
-import { inLine } from './utils/math.js';
-import { manhattan } from './utils/matrix.js';
+import { getInputMatrix } from './utils/input.ts';
+import { inLine } from './utils/math.ts';
+import { manhattan } from './utils/matrix.ts';
 
 interface Antenna extends Coordinate {
   distances: number[][];

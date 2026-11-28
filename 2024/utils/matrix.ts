@@ -1,4 +1,4 @@
-import type { Coordinate } from './types.js';
+import type { Coordinate } from './types.ts';
 
 export class Matrix<TData> {
   private _data: TData[][];

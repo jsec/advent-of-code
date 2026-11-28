@@ -1,10 +1,10 @@
 import { range } from 'remeda';
 
-import { getInputLines } from './util/input';
+import { getInputLines } from './util/input.ts';
 
 interface Technique {
-  type: string,
-  value: number,
+  type: string;
+  value: number;
 }
 
 const parse = (line: string): Technique => {
@@ -30,7 +30,7 @@ const parse = (line: string): Technique => {
   };
 };
 
-const cut = (deck: number[], index: number): number[] => deck.slice(index).concat(deck.slice(0, index));
+const cut = (deck: number[], index: number): number[] => [...deck.slice(index), ...deck.slice(0, index)];
 
 const increment = (deck: number[], step: number, cardCount: number): number[] => {
   const result = range(0, cardCount);
@@ -48,20 +48,17 @@ const shuffle = (techniques: Technique[], cardCount: number): number[] => {
 
   for (const t of techniques) {
     switch (t.type) {
-      case 'new': { {
-        deck = deck.reverse();
-        break;
-      }
-      }
-      case 'cut': { {
+      case 'cut': {
         deck = cut(deck, t.value);
         break;
       }
-      }
-      case 'increment': { {
+      case 'increment': {
         deck = increment(deck, t.value, cardCount);
         break;
       }
+      case 'new': {
+        deck = deck.reverse();
+        break;
       }
     }
   }
@@ -69,7 +66,7 @@ const shuffle = (techniques: Technique[], cardCount: number): number[] => {
   return deck;
 };
 
-const techniques = getInputLines().map(parse);
+const techniques = getInputLines().map(line => parse(line));
 const shuffled = shuffle(techniques, 10_007);
 
 console.log('P1:', shuffled.indexOf(2019));

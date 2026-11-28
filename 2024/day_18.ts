@@ -1,11 +1,11 @@
 import Queue from 'yocto-queue';
 
-import type { Coordinate } from './utils/types.js';
+import type { Coordinate } from './utils/types.ts';
 
-import { createArray } from './utils/array.js';
-import { getSplitInput } from './utils/input.js';
-import { Matrix } from './utils/matrix.js';
-import { StringSet } from './utils/string-set.js';
+import { createArray } from './utils/array.ts';
+import { getSplitInput } from './utils/input.ts';
+import { Matrix } from './utils/matrix.ts';
+import { StringSet } from './utils/string-set.ts';
 
 type Node = { distance: number } & Coordinate;
 

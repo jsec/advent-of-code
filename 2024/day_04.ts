@@ -1,4 +1,4 @@
-import { getInputMatrix } from './utils/input.js';
+import { getInputMatrix } from './utils/input.ts';
 
 type Matrix = string[][];
 
@@ -64,11 +64,11 @@ const p2 = (matrix: Matrix) => {
       if (matrix[x]![y] === 'A') {
         const counterclockwise
           = (matrix[x - 1]![y - 1] === 'M' && matrix[x + 1]![y + 1] === 'S')
-          || (matrix[x - 1]![y - 1] === 'S' && matrix[x + 1]![y + 1] === 'M');
+            || (matrix[x - 1]![y - 1] === 'S' && matrix[x + 1]![y + 1] === 'M');
 
         const clockwise
           = (matrix[x - 1]![y + 1] === 'M' && matrix[x + 1]![y - 1] === 'S')
-          || (matrix[x - 1]![y + 1] === 'S' && matrix[x + 1]![y - 1] === 'M');
+            || (matrix[x - 1]![y + 1] === 'S' && matrix[x + 1]![y - 1] === 'M');
         if (clockwise && counterclockwise) {
           count++;
         }

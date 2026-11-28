@@ -1,42 +1,41 @@
-import { getInputLines } from "./util/input"
+import { getInputLines } from './util/input.ts';
 
 interface Range {
-  max: number
-  min: number
+  max: number;
+  min: number;
 }
 
 const ranges: Range[] = getInputLines()
   .map(line => line
     .split('-')
-    .map(i => parseInt(i))
-  ).map((s) => ({ 
+    .map(i => Number.parseInt(i)),
+  ).map(s => ({
     max: s[1]!,
-    min: s[0]!, 
-  }))
+    min: s[0]!,
+  }));
 
 const run = (ranges: Range[], p2 = false) => {
-  let i = 0
-  let count = 0
+  let i = 0;
+  let count = 0;
 
+  while (i < 4_294_967_295) {
+    const blacklists = ranges.filter(r => i >= r.min && i <= r.max);
 
-  while (i < 4294967295) {
-    const blacklists = ranges.filter(r => i >= r.min && i <= r.max)
-
-    if (blacklists.length == 0) {
+    if (blacklists.length === 0) {
       if (!p2) {
-        return i
+        return i;
       }
 
-      count++
-      i++
-      continue
+      count++;
+      i++;
+      continue;
     }
 
-    i = Math.max(...blacklists.map(b => b.max)) + 1
+    i = Math.max(...blacklists.map(b => b.max)) + 1;
   }
 
-  return count
-}
+  return count;
+};
 
-console.log('P1:', run(ranges))
-console.log('P2:', run(ranges, true))
+console.log('P1:', run(ranges));
+console.log('P2:', run(ranges, true));

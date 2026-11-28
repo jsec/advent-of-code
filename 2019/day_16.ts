@@ -1,18 +1,21 @@
-import { zip } from './util/array';
-import { getInput } from './util/input';
+import { zip } from './util/array.ts';
+import { getInput } from './util/input.ts';
 
 const basePattern = [0, 1, 0, -1];
 
 const getPattern = (index: number, length: number) => {
-  let pattern = [];
+  let pattern: number[] = [];
 
   while (pattern.length < length) {
-    const repeat = basePattern.map(p => Array.from({ length: index }, () => p)).flat(Number.POSITIVE_INFINITY);
-    pattern = pattern.concat(repeat);
+    const repeat = basePattern.flatMap(p => Array.from({ length: index }, () => p));
+    pattern = [...pattern, ...repeat];
   }
 
   const first = pattern.shift();
-  pattern.push(first);
+
+  if (first !== undefined) {
+    pattern.push(first);
+  }
 
   return pattern.slice(0, length);
 };
@@ -26,7 +29,7 @@ const phase = (input: number[]): number[] => {
     const pairs = zip([input, pattern]);
 
     const result = pairs
-      .map(([a, b]) => a * b)
+      .map(([a, b]) => (a ?? 0) * (b ?? 0))
       .reduce((a, c) => a + c, 0);
 
     output.push(Math.abs(result) % 10);
@@ -36,7 +39,7 @@ const phase = (input: number[]): number[] => {
 };
 
 const p1 = (): string => {
-  let input = getInput().split('')
+  let input = [...getInput()]
     .map(Number);
 
   for (let index = 0; index < 100; index++) {
@@ -47,8 +50,7 @@ const p1 = (): string => {
 };
 
 const p2 = (): string => {
-  let input = getInput().repeat(10_000)
-    .split('')
+  let input = [...getInput().repeat(10_000)]
     .map(Number);
   const offset = Number(input.slice(0, 7).join(''));
   input = input.slice(offset);

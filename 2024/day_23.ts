@@ -1,4 +1,4 @@
-import { getSplitInput } from './utils/input.js';
+import { getSplitInput } from './utils/input.ts';
 
 type Graph = Record<string, Set<string>>;
 

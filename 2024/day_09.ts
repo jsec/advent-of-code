@@ -1,4 +1,4 @@
-import { getInput } from './utils/input.js';
+import { getInput } from './utils/input.ts';
 
 /// PART 1 ///
 const p1 = (input: string) => {

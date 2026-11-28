@@ -1,33 +1,33 @@
-import { getInputLines } from './util/input'
+import { getInputLines } from './util/input.ts';
 
 interface Disc {
-  offset: number
-  positions: number
+  offset: number;
+  positions: number;
 }
 
 const parseInput = (line: string): Disc => {
-  const split = line.split(' ')
+  const split = line.split(' ');
 
   return {
-    offset: parseInt(split[11]!.slice(0, -1)),
-    positions: parseInt(split[3]!),
-  }
-}
+    offset: Number.parseInt(split[11]!.slice(0, -1)),
+    positions: Number.parseInt(split[3]!),
+  };
+};
 
 const willDispense = (discs: Disc[], elapsed: number): boolean => {
-  return discs.reduce((prev, disc, idx) => prev && (elapsed + idx + disc.offset + 1) % disc.positions === 0, true)
-}
+  return discs.every((disc, idx) => (elapsed + idx + disc.offset + 1) % disc.positions === 0);
+};
 
 const run = (discs: Disc[]): number => {
-  let time = 0
+  let time = 0;
   while (!willDispense(discs, time)) {
-    time++
+    time++;
   }
 
-  return time
-}
+  return time;
+};
 
-const discs = getInputLines().map(parseInput)
-console.log('P1:', run([...discs]))
-discs.push({ offset: 0, positions: 11 })
-console.log('P2:', run(discs))
+const discs = getInputLines().map(line => parseInput(line));
+console.log('P1:', run([...discs]));
+discs.push({ offset: 0, positions: 11 });
+console.log('P2:', run(discs));

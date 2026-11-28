@@ -1,1 +1,1 @@
-export const isNumeric = (value: unknown) => typeof value === 'number'
+export const isNumeric = (value: unknown) => typeof value === 'number';

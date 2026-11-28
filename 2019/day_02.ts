@@ -1,7 +1,7 @@
-import { Computer } from './intcode/computer';
-import { cartesianProduct } from './util/array';
-import { getSplitInput } from './util/input';
-import { range } from './util/loop';
+import { Computer } from './intcode/computer.ts';
+import { cartesianProduct } from './util/array.ts';
+import { getSplitInput } from './util/input.ts';
+import { range } from './util/loop.ts';
 
 const p1 = (program: number[]): number => new Computer()
   .load(program)
@@ -11,7 +11,7 @@ const p1 = (program: number[]): number => new Computer()
   .addr(0);
 
 const p2 = (program: number[]): number => {
-  const permutations = cartesianProduct([ ...range(0, 100) ], [ ...range(0, 100) ]);
+  const permutations = cartesianProduct([...range(0, 100)], [...range(0, 100)]);
 
   for (const [noun, verb] of permutations) {
     const cpu = new Computer()
@@ -31,5 +31,5 @@ const p2 = (program: number[]): number => {
 
 const program = getSplitInput(',').map(index => Number.parseInt(index));
 
-console.log('P1:', p1([ ...program ]));
-console.log('P2:', p2([ ...program ]));
+console.log('P1:', p1([...program]));
+console.log('P2:', p2([...program]));

@@ -1,7 +1,7 @@
-import { getInputMatrix } from './utils/input.js';
-import { Matrix } from './utils/matrix.js';
-import { StringSet } from './utils/string-set.js';
-import { type Coordinate } from './utils/types.js';
+import { getInputMatrix } from './utils/input.ts';
+import { Matrix } from './utils/matrix.ts';
+import { StringSet } from './utils/string-set.ts';
+import { type Coordinate } from './utils/types.ts';
 
 interface Region {
   area: number;

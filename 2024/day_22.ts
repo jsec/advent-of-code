@@ -1,4 +1,4 @@
-import { getInputLines } from './utils/input.js';
+import { getInputLines } from './utils/input.ts';
 
 const MODULUS = 16_777_216n;
 

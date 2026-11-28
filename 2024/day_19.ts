@@ -1,7 +1,7 @@
 import { sum } from 'es-toolkit';
 import memoize from 'memoize';
 
-import { getSplitInput } from './utils/input.js';
+import { getSplitInput } from './utils/input.ts';
 
 const parseInput = () => {
   const [patterns, targets] = getSplitInput('\n\n');
