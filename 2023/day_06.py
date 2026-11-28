@@ -24,9 +24,11 @@ def parse_input(data: str) -> list[int]:
 
 def part1(data: list[str]) -> int:
     times, distances = (parse_input(line) for line in data)
-    races = [Race(time, distance) for time, distance in list(zip(times, distances))]
-    result = reduce((lambda x, y: x * y), [get_wins(race) for race in races])
-    return result
+    races = [
+        Race(time, distance)
+        for time, distance in list(zip(times, distances, strict=False))
+    ]
+    return reduce((lambda x, y: x * y), [get_wins(race) for race in races])
 
 
 data = get_input_array()

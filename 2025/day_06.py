@@ -1,3 +1,4 @@
+import math
 from typing import override
 
 from util.input import Input
@@ -11,18 +12,16 @@ class Day6(Solver):
 
         for e in equations:
             op = e[-1]
-            values = e[:-1]
-            equation = f" {op} ".join(values)
-            result += eval(equation)
+            values = [int(v) for v in e[:-1]]
+            result += math.prod(values) if op == "*" else sum(values)
 
         return result
 
     @override
     def solve_part_1(self) -> int:
-        inputs: list[list[str]] = []
-
-        for line in Input(6).parse_as_lines():
-            inputs.append(" ".join(line.split()).split(" "))
+        inputs = [
+            " ".join(line.split()).split(" ") for line in Input(6).parse_as_lines()
+        ]
 
         equations = [list(eq) for eq in transpose(inputs)]
 

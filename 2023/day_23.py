@@ -63,11 +63,7 @@ def run(grid, p1: bool = True) -> int:
     my = len(grid[0])
     mx = len(grid)
 
-    paths = []
-    for x in range(mx):
-        for y in range(my):
-            if grid[x][y] != "#":
-                paths.append((x, y))
+    paths = [(x, y) for x in range(mx) for y in range(my) if grid[x][y] != "#"]
 
     return walk(grid, paths, start, end, [], set(), p1)
 

@@ -1,3 +1,4 @@
+from ast import literal_eval
 from collections import defaultdict
 
 from util.input import get_input_lines
@@ -8,8 +9,8 @@ def run(instructions):
     max_seen = 0
 
     for i in instructions:
-        dest, effect, value, _, cmp, op, cmp_value = i
-        if eval("regs[cmp] " + op + cmp_value):
+        dest, effect, value, _, _, op, cmp_value = i
+        if literal_eval("regs[cmp] " + op + cmp_value):
             if effect == "inc":
                 regs[dest] += int(value)
                 max_seen = max(max_seen, regs[dest])

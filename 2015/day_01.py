@@ -7,8 +7,8 @@ def p1(steps: str) -> int:
 
 def p2(steps: str) -> int:
     current = 0
-    for idx, dir in enumerate(steps):
-        delta = 1 if dir == "(" else -1
+    for idx, directory in enumerate(steps):
+        delta = 1 if directory == "(" else -1
         current += delta
 
         if current < 0:

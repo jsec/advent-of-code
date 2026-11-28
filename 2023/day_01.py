@@ -25,17 +25,17 @@ def get_digits_v2(word: str) -> int:
         if char.isdigit():
             values.append(char)
         else:
-            for key in number_dict:
-                if word[idx:].startswith(key):
-                    values.append(number_dict[key])
+            values.extend(
+                number_dict[key] for key in number_dict if word[idx:].startswith(key)
+            )
 
     return int(values[0] + values[-1])
 
 
 data = get_input_array()
 
-p1 = sum([int(get_digits(word)) for word in data])
+p1 = sum([get_digits(word) for word in data])
 print("P1:", p1)
 
-p2 = sum([int(get_digits_v2(word)) for word in data])
+p2 = sum([get_digits_v2(word) for word in data])
 print("P2:", p2)

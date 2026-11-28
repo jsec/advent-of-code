@@ -4,10 +4,10 @@ from util.input import get_split_input
 
 Rule = namedtuple("Rule", ["op", "dest"])
 Ruleset = list[Rule]
-Part = defaultdict[int]
+Part = defaultdict[str, int]
 
 
-def create_part(data: str) -> list[Part]:
+def create_part(data: str) -> Part:
     props = defaultdict(int)
     for prop in data[1:-1].split(","):
         c, value = prop.split("=")
@@ -35,11 +35,10 @@ def create_rules(data: list[str]):
 
 
 def run_workflow(workflows, part: Part, label: str) -> bool:
-    x, m, a, s = (part[i] for i in "xmas")
     ruleset = workflows[label]
 
     for rule in ruleset:
-        dest = run_rule(rule, x, m, a, s)
+        dest = run_rule(rule, part)
 
         if dest is None:
             continue
@@ -49,12 +48,17 @@ def run_workflow(workflows, part: Part, label: str) -> bool:
 
         return run_workflow(workflows, part, dest)
 
+    return False
 
-def run_rule(rule: Rule, x: int, m: int, a: int, s: int) -> str:
+
+def run_rule(rule: Rule, part: Part) -> str | None:
     if not rule.op:
         return rule.dest
 
-    if eval(rule.op):
+    att, condition, value = rule.op[0], rule.op[1], int(rule.op[2:])
+    if condition == ">" and part[att] > value:
+        return rule.dest
+    if condition == "<" and part[att] < value:
         return rule.dest
 
     return None
@@ -89,11 +93,11 @@ class RangedPart:
         rating = getattr(self, att)
 
         if condition == ">":
-            p = range(value + 1, rating.stop)
-            f = range(rating.stop, value + 1)
-        elif condition == "<":
-            p = range(rating.start, value)
-            f = range(value, rating.stop)
+            p = range(max(value + 1, rating.start), rating.stop)
+            f = range(rating.start, min(value + 1, rating.stop))
+        else:
+            p = range(rating.start, min(value, rating.stop))
+            f = range(max(value, rating.start), rating.stop)
 
         setattr(passed, att, p)
         setattr(failed, att, f)
@@ -120,7 +124,7 @@ def run_ranged_workflow(workflows, dest, part: RangedPart):
         value = int(rule.op[2:])
         p, part = part.constrain(att, cond, value)
         total += run_ranged_workflow(workflows, rule.dest, p)
-    return total + run_ranged_workflow(workflows, ruleset[-1].dest, part)
+    return total
 
 
 def p2(data) -> int:

@@ -56,7 +56,7 @@ def p2(data):
     rock_x, rock_y, rock_z, rock_vx, rock_vy, rock_vz = sympy.symbols(
         "rock_x rock_y rock_z rock_vx rock_vy rock_vz"
     )
-    eqs = []
+    eqs: list[sympy.Basic] = []
 
     sample = 10 if len(data) >= 10 else len(data) - 1
 
@@ -74,8 +74,9 @@ def p2(data):
 
     try:
         result = sympy.solve(eqs)[0]
-    except sympy.core.sympify.SympifyError as e:
+    except sympy.SympifyError as e:
         print(f"No solutions found: {e}")
+        raise
 
     return sum([result[rock_x], result[rock_y], result[rock_z]])
 

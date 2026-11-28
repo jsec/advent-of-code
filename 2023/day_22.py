@@ -67,7 +67,7 @@ def part2(bricks) -> int:
         while bricks_moved:
             bricks_moved, bricks_copy = make_it_rain(bricks_copy)
 
-        for x, y in zip(bricks_copy, origin):
+        for x, y in zip(bricks_copy, origin, strict=False):
             if x != y:
                 collateral_damage += 1
 

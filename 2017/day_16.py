@@ -16,7 +16,7 @@ def get_cycle_length(dance: list[str], steps: list[str], iterations: int) -> int
         if dance == original and cycles > 1:
             return cycles - 1
 
-        cycles += 1
+        cycles += 1  # noqa: SIM113
 
     return 0
 

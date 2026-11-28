@@ -4,7 +4,7 @@ from util.input import get_input
 from util.list import sliding_window
 
 chars = list("abcdefghijklmnopqrstuvwxyz")
-increasing_chars = list(map(lambda x: "".join(x), sliding_window(chars, 3)))
+increasing_chars = ["".join(x) for x in sliding_window(chars, 3)]
 repeating_chars = [x * 2 for x in chars]
 
 

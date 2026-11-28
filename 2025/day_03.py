@@ -15,9 +15,9 @@ class Day3(Solver):
             result.append(max(bank))
             return int("".join(result))
 
-        next = max(bank[0 : -size + 1])
-        idx = bank.index(next)
-        result.append(next)
+        digit = max(bank[0 : -size + 1])
+        idx = bank.index(digit)
+        result.append(digit)
 
         return self.get_joltage(bank[idx + 1 :], size - 1, result)
 

@@ -8,7 +8,7 @@ def parse_input():
     mapping = defaultdict(list)
     raw_maps, molecule = get_split_input("\n\n")
 
-    mappings = [map.split(" => ") for map in raw_maps.split("\n")]
+    mappings = [m.split(" => ") for m in raw_maps.split("\n")]
     for src, rep in mappings:
         mapping[src].append(rep)
 
@@ -20,7 +20,7 @@ def p1(molecule, mapping) -> int:
 
     print("mapping:", mapping)
 
-    for key in mapping.keys():
+    for key in mapping:
         idxs = [m.start() for m in re.finditer(key, molecule)]
 
         for idx in idxs:

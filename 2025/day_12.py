@@ -26,7 +26,10 @@ class Day12(Solver):
         for width, length, counts in self.regions:
             if (width // 3) * (length // 3) >= sum(counts):
                 result += 1
-            elif sum(c * s for c, s in zip(counts, self.shape_sizes)) <= width * length:
+            elif (
+                sum(c * s for c, s in zip(counts, self.shape_sizes, strict=False))
+                <= width * length
+            ):
                 raise Exception(f"Region {width}x{length} needs a packing search")
 
         return result

@@ -1,5 +1,5 @@
 def transpose(arr):
-    return list(zip(*arr))[::-1]
+    return list(zip(*arr, strict=False))[::-1]
 
 
 def range_intersection(x, y):

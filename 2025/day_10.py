@@ -58,7 +58,7 @@ class Day10(Solver):
 
             best = inf
             for added, presses in patterns:
-                agg = zip(added, target)
+                agg = list(zip(added, target, strict=False))
                 if all(a <= t and a % 2 == t % 2 for a, t in agg):
                     half = tuple((t - a) // 2 for a, t in agg)
                     best = min(best, presses + 2 * solve(half))

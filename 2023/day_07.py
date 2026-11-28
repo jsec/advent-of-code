@@ -6,7 +6,7 @@ from util.input import get_input_array
 card_list = ["A", "K", "Q", "J", "T", "9", "8", "7", "6", "5", "4", "3", "2"]
 scores = [13, 12, 11, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
-card_score_map = dict(zip(card_list, scores))
+card_score_map = dict(zip(card_list, scores, strict=False))
 
 # Card counts for winning hands
 FiveOfAKind = [5]
@@ -20,7 +20,7 @@ OnePair = [1, 1, 1, 2]
 class Hand:
     def __init__(self, cards: str, bid: int = 0, joker: bool = False) -> None:
         self.cards = list(cards)
-        self.bid = int(bid)
+        self.bid = bid
         self.strength = self.analyze(self.cards, joker)
         self.card_strengths = [card_score_map[card] for card in self.cards]
 

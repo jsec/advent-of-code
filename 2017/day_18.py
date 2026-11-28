@@ -1,7 +1,7 @@
 from util.input import get_input_lines
 
 
-def run(instructions):
+def run(instructions):  # noqa: C901
     regs = {}
     sound = 0
     idx = 0

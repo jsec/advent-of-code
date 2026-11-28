@@ -1,12 +1,13 @@
 import itertools
 from collections import defaultdict
 from heapq import heappop, heappush
+from typing import Any
 
 import networkx as nx
 from util.input import get_input_array
 
 DIRS = {0: (0, -1), 1: (1, 0), 2: (0, 1), 3: (-1, 0)}
-Q = []
+Q: list[list[Any]] = []
 lookup = {}
 G = nx.Graph()
 count = itertools.count()
@@ -28,7 +29,7 @@ def add_to_queue(item, p=0):
 
 def pop():
     while Q:
-        p, c, item = heappop(Q)
+        _, _, item = heappop(Q)
         if item != "DEAD":
             del lookup[item]
             return item
@@ -36,7 +37,7 @@ def pop():
     raise KeyError("cannot pop from an empty queue")
 
 
-def run(data, p2: bool = False) -> int:
+def run(data, p2: bool = False) -> int:  # noqa: C901
     heatmap = [[int(x) for x in line.strip()] for line in data]
     for y in range(len(heatmap)):
         for x in range(len(heatmap[0])):

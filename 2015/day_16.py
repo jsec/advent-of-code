@@ -17,7 +17,7 @@ ticker = [
 def parse(lines):
     sues = []
     for line in lines:
-        sue = dict()
+        sue = {}
         name, items = line.split(": ", 1)
         sue["name"] = name.split()[1]
         facts = items.split(", ")

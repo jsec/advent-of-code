@@ -17,7 +17,7 @@ def part1(data: list[str]) -> int:
     seeds, *mappings = data
     seeds = map(int, seeds.split()[1:])
 
-    return min(reduce(lookup, mappings, int(s)) for s in seeds)
+    return min(reduce(lookup, mappings, s) for s in seeds)
 
 
 def part2(data: list[str]):

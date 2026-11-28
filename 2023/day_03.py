@@ -35,7 +35,7 @@ class Schematic2:
         number_map = {}
         for idx, line in enumerate(self.data):
             for match in re.finditer(r"\d+", line):
-                start = int(match.start(0))
+                start = match.start(0)
                 group = match.group(0)
                 gear = int(match.group(0))
 
@@ -89,7 +89,7 @@ class Schematic:
     def find_numbers(self):
         return [
             {
-                int(match.start(0)): int(match.group(0))
+                match.start(0): int(match.group(0))
                 for match in re.finditer(r"\d+", line.replace(".", " "))
             }
             for line in self.data

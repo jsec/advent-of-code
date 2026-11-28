@@ -9,14 +9,13 @@ class Day11(Solver):
     nodes: dict[str, list[str]]
 
     def __init__(self) -> None:
-        self.nodes = dict()
-        input = Input(11).parse_as_lines()
+        self.nodes = {}
 
-        for line in input:
+        for line in Input(11).parse_as_lines():
             node, connections = line.split(":")
             self.nodes[node] = connections.strip().split()
 
-    @cache
+    @cache  # noqa: B019
     def traverse(self, node: str, dac: bool, fft: bool):
         match node:
             case "out":

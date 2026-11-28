@@ -20,10 +20,7 @@ class Day1(Solver):
             amount = int(rotation[1:])
 
             for _ in range(amount):
-                if direction == "R":
-                    idx = (idx + 1) % 100
-                else:
-                    idx = (idx - 1 + 100) % 100
+                idx = (idx + 1) % 100 if direction == "R" else (idx - 1 + 100) % 100
 
                 if idx == 0:
                     part2 += 1

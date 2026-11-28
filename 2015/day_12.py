@@ -15,7 +15,7 @@ def no_reds(struct):
         child_sums = [no_reds(child) for child in struct]
         return sum(child_sums)
     if isinstance(struct, dict):
-        for key in struct.keys():
+        for key in struct:
             if struct[key] == "red":
                 return 0
 

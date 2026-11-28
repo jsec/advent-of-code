@@ -11,8 +11,7 @@ class Day2(Solver):
     def __init__(self) -> None:
         self.ranges = []
 
-        input = Input(2).split_by_delimiter(",")
-        for i in input:
+        for i in Input(2).split_by_delimiter(","):
             [x, y] = i.strip().split("-")
             self.ranges.append((int(x), int(y)))
 

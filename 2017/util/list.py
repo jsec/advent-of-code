@@ -4,7 +4,7 @@ import itertools
 def circular_pairwise(lst):
     s = itertools.cycle(lst)
     next(s)
-    return zip(lst, s)
+    return zip(lst, s, strict=False)
 
 
 def flatten(lists):

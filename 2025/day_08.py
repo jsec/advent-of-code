@@ -17,12 +17,12 @@ def distance_3d(first, second):
 
 class Day8(Solver):
     def get_input(self):
-        input = [
+        points = [
             tuple(map(int, (line.strip().split(","))))
             for line in Input(8).parse_as_lines()
         ]
 
-        combos = combinations(input, 2)
+        combos = combinations(points, 2)
         boxes = [(i, j, distance_3d(i, j)) for i, j in combos]
 
         return sorted(boxes, key=lambda b: b[2])
@@ -60,9 +60,12 @@ class Day8(Solver):
                 point_map[first] = point_map[second]
                 network_map[point_map[second]].add(first)
 
-            if p2:
-                if len(network_map) == 1 and len(network_map[point_map[first]]) == 1000:
-                    return first[0] * second[0]
+            if (
+                p2
+                and len(network_map) == 1
+                and len(network_map[point_map[first]]) == 1000
+            ):
+                return first[0] * second[0]
 
         networks = sorted(network_map.values(), key=lambda n: len(n), reverse=True)
         return len(networks[0]) * len(networks[1]) * len(networks[2])

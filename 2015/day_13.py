@@ -5,7 +5,7 @@ from util.input import get_input_lines
 
 def setup():
     names = set()
-    map = {}
+    fact_map = {}
 
     facts = [line[:-1] for line in get_input_lines()]
 
@@ -18,15 +18,15 @@ def setup():
         neighbor = split[-1]
 
         names.add(name)
-        if name not in map:
-            map[name] = {}
+        if name not in fact_map:
+            fact_map[name] = {}
 
-        map[name][neighbor] = amount if effect == "gain" else amount * -1
+        fact_map[name][neighbor] = amount if effect == "gain" else amount * -1
 
-    return names, map
+    return names, fact_map
 
 
-def run(names, map):
+def run(names, fact_map):
     acc = []
     for order in permutations(names):
         happiness = 0
@@ -38,23 +38,23 @@ def run(names, map):
             left = order[idx_l]
             right = order[idx_r]
 
-            happiness += map[name][left] + map[name][right]
+            happiness += fact_map[name][left] + fact_map[name][right]
 
         acc.append(happiness)
 
     return max(acc)
 
 
-names, map = setup()
+names, fact_map = setup()
 
-print("P1:", run(names, map))
+print("P1:", run(names, fact_map))
 
 me = "me"
-map[me] = {}
+fact_map[me] = {}
 
 for name in names:
-    map[name][me] = 0
-    map[me][name] = 0
+    fact_map[name][me] = 0
+    fact_map[me][name] = 0
 
 names.add(me)
 

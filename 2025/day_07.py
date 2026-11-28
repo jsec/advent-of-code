@@ -12,26 +12,26 @@ class Day7(Solver):
     start: int
 
     def __init__(self) -> None:
-        input = Input(7).parse_as_lines()
-        self.start = input.pop(0).index("S")
-        self.rows = [row for row in input if "^" in row]
+        lines = Input(7).parse_as_lines()
+        self.start = lines.pop(0).index("S")
+        self.rows = [row for row in lines if "^" in row]
 
     def traverse(self):
         result = 0
         beams: Beams = {self.start: 1}
 
         for row in self.rows:
-            next: Beams = defaultdict(int)
+            next_beams: Beams = defaultdict(int)
 
             for idx, count in beams.items():
                 if row[idx] == "^":
                     result += 1
-                    next[idx - 1] += count
-                    next[idx + 1] += count
+                    next_beams[idx - 1] += count
+                    next_beams[idx + 1] += count
                 else:
-                    next[idx] += count
+                    next_beams[idx] += count
 
-            beams = next
+            beams = next_beams
 
         return result, beams
 
@@ -43,8 +43,7 @@ class Day7(Solver):
     @override
     def solve_part_2(self) -> int:
         _, beams = self.traverse()
-        result = sum(beams[idx] for idx in beams)
-        return result
+        return sum(beams[idx] for idx in beams)
 
 
 if __name__ == "__main__":

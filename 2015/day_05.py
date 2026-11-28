@@ -5,12 +5,12 @@ from util.input import get_input_lines
 
 def has_consecutive(password: str) -> bool:
     pairs = itertools.pairwise(password)
-    return any(map(lambda pair: pair[0] == pair[1], pairs))
+    return any(pair[0] == pair[1] for pair in pairs)
 
 
 def has_pair(password: str) -> bool:
     pairs = itertools.pairwise(password)
-    return any(map(lambda pair: password.count("".join(pair)) > 1, pairs))
+    return any(password.count("".join(pair)) > 1 for pair in pairs)
 
 
 def meets_vowel_count(password: str) -> bool:
@@ -18,11 +18,7 @@ def meets_vowel_count(password: str) -> bool:
 
 
 def no_disallowed_strings(password: str) -> bool:
-    for d in ["ab", "cd", "pq", "xy"]:
-        if d in password:
-            return False
-
-    return True
+    return all(d not in password for d in ["ab", "cd", "pq", "xy"])
 
 
 def has_mirror(password: str) -> bool:

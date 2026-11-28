@@ -15,7 +15,7 @@ def paint(start, item, swap):
         size = int(color[2:-2], 16)
 
     dx, dy = directions[heading]
-    return [(x + dx * i, y + dy * i) for i in range(1, int(size) + 1)]
+    return [(x + dx * i, y + dy * i) for i in range(1, size + 1)]
 
 
 def run(plan, swap=False) -> int:

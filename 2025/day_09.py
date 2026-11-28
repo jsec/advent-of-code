@@ -10,8 +10,10 @@ class Day9(Solver):
     tiles: list[tuple[int, int]]
 
     def __init__(self) -> None:
-        input = Input(9).parse_as_lines()
-        self.tiles = [tuple(map(int, line.split(","))) for line in input]
+        self.tiles = []
+        for line in Input(9).parse_as_lines():
+            x, y = line.split(",")
+            self.tiles.append((int(x), int(y)))
 
     @override
     def solve_part_1(self) -> int:

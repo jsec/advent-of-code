@@ -56,18 +56,18 @@ def p1(deer) -> int:
     for d in deer:
         d.race(duration)
 
-    distances = list(map(lambda d: d.distance, deer))
+    distances = [d.distance for d in deer]
     return max(distances)
 
 
 def p2(deer: list[Deer]) -> int:
     for i in range(duration):
-        lead_distance = max(list(map(lambda d: d.splits[i], deer)))
+        lead_distance = max([d.splits[i] for d in deer])
 
         for d in deer:
             d.check_if_leading(i, lead_distance)
 
-    points = list(map(lambda d: d.points, deer))
+    points = [d.points for d in deer]
     return max(points)
 
 

@@ -40,10 +40,7 @@ def part2(data: list[str]) -> int:
     games = [CardGame(line) for line in data]
 
     result = 0
-    cards = {}
-
-    for idx, game in enumerate(games):
-        cards[idx] = game
+    cards = dict(enumerate(games))
 
     q = deque(cards.keys())
 

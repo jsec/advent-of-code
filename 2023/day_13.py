@@ -10,7 +10,8 @@ def solve(data, diff=0) -> int:
 
 def get_total(arr: Pattern, diff: int) -> int:
     result = 0
-    multipliers = [(100, arr), (1, list(zip(*arr)))]
+    columns = [list(column) for column in zip(*arr, strict=False)]
+    multipliers = [(100, arr), (1, columns)]
     for multiplier, pattern in multipliers:
         for index in range(1, len(pattern)):
             top = pattern[index:]
@@ -24,8 +25,8 @@ def get_total(arr: Pattern, diff: int) -> int:
 def verify(top: Pattern, bottom: Pattern, diff: int) -> bool:
     diff_sum = sum(
         char_t != char_b
-        for line_t, line_b in zip(top, bottom)
-        for char_t, char_b in zip(line_t, line_b)
+        for line_t, line_b in zip(top, bottom, strict=False)
+        for char_t, char_b in zip(line_t, line_b, strict=False)
     )
     return diff == diff_sum
 

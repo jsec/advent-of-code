@@ -5,14 +5,14 @@ from util.input import get_input_array
 
 
 def run(data) -> int:
-    G = nx.Graph()
+    graph = nx.Graph()
 
     for line in data:
         label, connections = line.strip().split(":")
         for conn in connections.strip().split(" "):
-            G.add_edge(label, conn, weight=1)
+            graph.add_edge(label, conn, weight=1)
 
-    _, groups = nx.stoer_wagner(G)
+    _, groups = nx.stoer_wagner(graph)
     return math.prod([len(g) for g in groups])
 
 

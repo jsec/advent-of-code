@@ -1,3 +1,4 @@
+import ast
 import fileinput
 import os
 
@@ -5,10 +6,11 @@ import os
 def p1():
     result = 0
 
-    for line in fileinput.input(os.environ["AOC_INPUT"]):
-        line = line.strip()
-        result += len(line)
-        result -= len(eval(line))
+    with fileinput.input(os.environ["AOC_INPUT"]) as lines:
+        for line in lines:
+            line = line.strip()
+            result += len(line)
+            result -= len(ast.literal_eval(line))
 
     return result
 
@@ -16,9 +18,10 @@ def p1():
 def p2():
     result = 0
 
-    for line in fileinput.input(os.environ["AOC_INPUT"]):
-        line = line.strip()
-        result += line.count("\\") + line.count('"') + 2
+    with fileinput.input(os.environ["AOC_INPUT"]) as lines:
+        for line in lines:
+            line = line.strip()
+            result += line.count("\\") + line.count('"') + 2
 
     return result
 

@@ -1,9 +1,10 @@
 import os
+from pathlib import Path
 
 
 def get_input_array() -> list[str]:
-    with open(os.environ["AOC_INPUT"]) as file:
-        return [line.strip() for line in file]
+    text = Path(os.environ["AOC_INPUT"]).read_text()
+    return [line.strip() for line in text.splitlines()]
 
 
 def get_input_matrix() -> list[list[str]]:
@@ -11,10 +12,8 @@ def get_input_matrix() -> list[list[str]]:
 
 
 def get_split_input(delimiter: str) -> list[str]:
-    with open(os.environ["AOC_INPUT"]) as file:
-        return file.read().split(delimiter)
+    return Path(os.environ["AOC_INPUT"]).read_text().split(delimiter)
 
 
 def get_raw_input() -> str:
-    with open(os.environ["AOC_INPUT"]) as file:
-        return file.read()
+    return Path(os.environ["AOC_INPUT"]).read_text()
