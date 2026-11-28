@@ -1,7 +1,7 @@
 from itertools import combinations
 from math import prod
 
-from utils.input import get_input_lines
+from aoc import Input
 
 
 def solve(puzzle: list[int], count: int) -> int:
@@ -12,7 +12,7 @@ def solve(puzzle: list[int], count: int) -> int:
     return -1
 
 
-puzzle = [int(line) for line in get_input_lines()]
+puzzle = [int(line) for line in Input().parse_as_lines()]
 
 print("P1:", solve(puzzle, 2))
 print("P2:", solve(puzzle, 3))

@@ -1,5 +1,5 @@
 import { getInputLines } from '#lib/input';
-import { sum } from '#lib/math';
+import { sum } from 'es-toolkit';
 
 interface Equation {
   numbers: number[];

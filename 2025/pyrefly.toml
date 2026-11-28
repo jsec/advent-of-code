@@ -1,2 +1,0 @@
-extends = "../pyproject.toml"
-search-path = ["."]

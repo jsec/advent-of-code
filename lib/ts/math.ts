@@ -1,7 +1,5 @@
 import type { Coordinate } from './types.ts';
 
-export const sum = (arr: number[]) => arr.reduce((a, c) => a + c, 0);
-
 export const slope = (c1: Coordinate, c2: Coordinate) => {
   return (c2.x - c1.x) / (c2.y - c1.y);
 };
