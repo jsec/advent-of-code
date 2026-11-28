@@ -1,4 +1,4 @@
-import { getInputLines } from './util/input.ts';
+import { getInputLines } from '#lib/input';
 
 const trees = getInputLines().map(line => [...line].map(l => Number.parseInt(l)));
 

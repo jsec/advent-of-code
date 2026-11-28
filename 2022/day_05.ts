@@ -1,4 +1,4 @@
-import { getRawInput } from './util/input.ts';
+import { getRawInput } from '#lib/input';
 
 interface Step {
   count: number;

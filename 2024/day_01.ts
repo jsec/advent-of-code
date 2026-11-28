@@ -1,5 +1,5 @@
-import { sortArray } from './utils/array.ts';
-import { getInputLines } from './utils/input.ts';
+import { sortArray } from '#lib/array';
+import { getInputLines } from '#lib/input';
 
 const input = getInputLines()
   .map(line => line.split('  ').map(Number));

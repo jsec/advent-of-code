@@ -1,9 +1,8 @@
+import type { Coordinate } from '#lib/types';
+
+import { getInputMatrix } from '#lib/input';
+import { Matrix } from '#lib/matrix';
 import TinyQueue from 'tinyqueue';
-
-import type { Coordinate } from './utils/types.ts';
-
-import { getInputMatrix } from './utils/input.ts';
-import { Matrix } from './utils/matrix.ts';
 
 type Node = {
   direction: string;

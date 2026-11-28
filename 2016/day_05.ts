@@ -1,6 +1,5 @@
+import { getInput } from '#lib/input';
 import { createHash } from 'node:crypto';
-
-import { getInput } from './util/input.ts';
 
 const input = getInput();
 

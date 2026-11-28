@@ -1,9 +1,8 @@
 import math
 from typing import override
 
-from util.input import Input
-from util.list import transpose
-from util.solver import Solver
+from aoc import Input, Solver
+from aoc.list import transpose
 
 
 class Day6(Solver):
@@ -20,7 +19,7 @@ class Day6(Solver):
     @override
     def solve_part_1(self) -> int:
         inputs = [
-            " ".join(line.split()).split(" ") for line in Input(6).parse_as_lines()
+            " ".join(line.split()).split(" ") for line in Input().parse_as_lines()
         ]
 
         equations = [list(eq) for eq in transpose(inputs)]
@@ -29,7 +28,7 @@ class Day6(Solver):
 
     @override
     def solve_part_2(self) -> int:
-        equation_matrix = [list(eq) for eq in transpose(Input(6).parse_as_grid())]
+        equation_matrix = [list(eq) for eq in transpose(Input().parse_as_grid())]
         equations: list[list[str]] = []
         current: list[str] = []
 

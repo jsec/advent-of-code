@@ -1,8 +1,7 @@
 from collections import defaultdict
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 Beams = dict[int, int]
 
@@ -12,7 +11,7 @@ class Day7(Solver):
     start: int
 
     def __init__(self) -> None:
-        lines = Input(7).parse_as_lines()
+        lines = Input().parse_as_lines()
         self.start = lines.pop(0).index("S")
         self.rows = [row for row in lines if "^" in row]
 

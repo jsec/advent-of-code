@@ -1,14 +1,13 @@
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day3(Solver):
     banks: list[str]
 
     def __init__(self) -> None:
-        self.banks = Input(3).parse_as_lines()
+        self.banks = Input().parse_as_lines()
 
     def get_joltage(self, bank: str, size: int, result: list[str]) -> int:
         if size == 1:

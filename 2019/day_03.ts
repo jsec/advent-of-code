@@ -1,7 +1,8 @@
+import { getInputLines } from '#lib/input';
+
 import {
   hashPosition, manhattan, type Position, unhashPosition,
 } from './util/grid/index.ts';
-import { getInputLines } from './util/input.ts';
 
 interface Step {
   direction: string;

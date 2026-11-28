@@ -1,5 +1,6 @@
+import { getInputLines } from '#lib/input';
+
 import { zip } from './util/array.ts';
-import { getInputLines } from './util/input.ts';
 
 const getMostFrequent = (chars: string[]): string => {
   let max = 0;

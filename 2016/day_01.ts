@@ -1,4 +1,4 @@
-import { getInput } from './util/input.ts';
+import { getInput } from '#lib/input';
 
 type Direction = 'E' | 'N' | 'S' | 'W';
 

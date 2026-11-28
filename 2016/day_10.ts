@@ -1,4 +1,4 @@
-import { getInputLines } from './util/input.ts';
+import { getInputLines } from '#lib/input';
 
 class Bot {
   private chips: number[];

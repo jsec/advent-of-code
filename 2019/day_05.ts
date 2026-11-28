@@ -1,5 +1,6 @@
+import { getSplitInput } from '#lib/input';
+
 import { Computer } from './intcode/computer.ts';
-import { getSplitInput } from './util/input.ts';
 
 const run = (program: number[], input: number): number => {
   const outputs: number[] = [];

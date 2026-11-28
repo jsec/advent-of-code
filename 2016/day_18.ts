@@ -1,7 +1,7 @@
+import { getInput } from '#lib/input';
 import { match } from 'ts-pattern';
 
 import { slidingWindow } from './util/array.ts';
-import { getInput } from './util/input.ts';
 
 const isTrap = (seq: string): boolean =>
   match(seq)

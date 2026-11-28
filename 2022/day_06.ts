@@ -1,9 +1,10 @@
-import { getInput } from './util/input.ts';
-import { areCharsUnique } from './util/string.ts';
+import { getInput } from '#lib/input';
 
 const findMarker = (buffer: string, markerSize: number) => {
-  for (let i = markerSize - 1; i < buffer.length - 3; i++) {
-    if (areCharsUnique(buffer.slice(i, i + markerSize))) {
+  for (let i = 0; i + markerSize <= buffer.length; i++) {
+    const marker = buffer.slice(i, i + markerSize);
+
+    if (new Set(marker).size === marker.length) {
       return i + markerSize;
     }
   }

@@ -1,4 +1,4 @@
-import { getInput } from './utils/input.ts';
+import { getInput } from '#lib/input';
 
 let input = getInput();
 

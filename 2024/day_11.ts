@@ -1,5 +1,5 @@
-import { getSplitInput } from './utils/input.ts';
-import { numberOfDigits } from './utils/number.ts';
+import { getSplitInput } from '#lib/input';
+import { numberOfDigits } from '#lib/number';
 
 const cache = Array.from({ length: 76 }).map(() => new Map<number, number>());
 

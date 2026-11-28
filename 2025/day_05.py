@@ -1,8 +1,7 @@
 from typing import NamedTuple, override
 
+from aoc import Input, Solver
 from intervaltree import IntervalTree  # pyright: ignore[reportMissingTypeStubs]
-from util.input import Input
-from util.solver import Solver
 
 
 class Range(NamedTuple):
@@ -17,7 +16,7 @@ class Day5(Solver):
     def __init__(self) -> None:
         self.ranges = []
 
-        ranges, ingredients = Input(5).split_by_delimiter("\n\n")
+        ranges, ingredients = Input().split_by_delimiter("\n\n")
         ranges = ranges.split("\n")
         self.ingredients = [int(x) for x in ingredients.strip().split("\n")]
 

@@ -1,5 +1,5 @@
-import { getInputMatrix } from './utils/input.ts';
-import { Matrix } from './utils/matrix.ts';
+import { getInputMatrix } from '#lib/input';
+import { Matrix } from '#lib/matrix';
 
 type Direction = 'down' | 'left' | 'right' | 'up';
 

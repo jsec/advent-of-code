@@ -1,7 +1,7 @@
+import { getInput } from '#lib/input';
 import { chunk, countBy, findIndex, map, minBy, pipe } from 'remeda';
 
 import { zip } from './util/array.ts';
-import { getInput } from './util/input.ts';
 
 const width = 25;
 const height = 6;

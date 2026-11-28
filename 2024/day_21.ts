@@ -1,6 +1,5 @@
+import { getSplitInput } from '#lib/input';
 import Queue from 'yocto-queue';
-
-import { getSplitInput } from './utils/input.ts';
 
 interface Position { x: number; y: number }
 type Keypad = Record<string, Position>;

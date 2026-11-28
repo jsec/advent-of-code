@@ -1,7 +1,5 @@
-import { zip } from './util/array.ts';
-import { isNotDefined } from './util/existence.ts';
-import { getInput } from './util/input.ts';
-import { isNumeric } from './util/math.ts';
+import { getInput } from '#lib/input';
+import { isNil, zip } from 'es-toolkit';
 
 type Data = number | number[];
 type Packet = Data[];
@@ -16,15 +14,15 @@ type CompareResult = (typeof CompareResult)[keyof typeof CompareResult];
 
 const compare = (packet1: Packet, packet2: Packet): CompareResult => {
   for (const [left, right] of zip(packet1, packet2)) {
-    if (isNotDefined(left)) {
+    if (isNil(left)) {
       return CompareResult.Correct;
     }
 
-    if (isNotDefined(right)) {
+    if (isNil(right)) {
       return CompareResult.Incorrect;
     }
 
-    if (isNumeric(left) && isNumeric(right)) {
+    if (typeof left === 'number' && typeof right === 'number') {
       if (left === right) {
         continue;
       }

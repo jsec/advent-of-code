@@ -1,5 +1,6 @@
+import { getInputLines } from '#lib/input';
+
 import { Grid } from './util/grid.ts';
-import { getInputLines } from './util/input.ts';
 
 const run = (commands: string[]): number => {
   const grid = new Grid(6, 50, ' ');

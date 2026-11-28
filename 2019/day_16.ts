@@ -1,5 +1,6 @@
+import { getInput } from '#lib/input';
+
 import { zip } from './util/array.ts';
-import { getInput } from './util/input.ts';
 
 const basePattern = [0, 1, 0, -1];
 

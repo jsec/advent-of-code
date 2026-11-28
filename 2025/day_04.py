@@ -1,8 +1,7 @@
 from typing import override
 
-from util.grid import Grid
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
+from aoc.grid import Grid
 
 
 class Day4(Solver):
@@ -10,7 +9,7 @@ class Day4(Solver):
     grid: Grid
 
     def __init__(self) -> None:
-        self.input = Input(4).parse_as_grid()
+        self.input = Input().parse_as_grid()
         self.grid = Grid(self.input)
 
     def plot(self):

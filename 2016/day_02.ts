@@ -1,4 +1,4 @@
-import { getInputLines } from './util/input.ts';
+import { getInputLines } from '#lib/input';
 
 const p1Keypad = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
 const p2Keypad = [

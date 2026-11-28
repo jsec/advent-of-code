@@ -3,8 +3,7 @@ from itertools import combinations
 from math import sqrt
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 def distance_3d(first, second):
@@ -19,7 +18,7 @@ class Day8(Solver):
     def get_input(self):
         points = [
             tuple(map(int, (line.strip().split(","))))
-            for line in Input(8).parse_as_lines()
+            for line in Input().parse_as_lines()
         ]
 
         combos = combinations(points, 2)

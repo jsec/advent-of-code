@@ -1,14 +1,13 @@
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day1(Solver):
     rotations: list[str]
 
     def __init__(self) -> None:
-        self.rotations = Input(1).parse_as_lines()
+        self.rotations = Input().parse_as_lines()
 
     def puzzle(self):
         idx = 50

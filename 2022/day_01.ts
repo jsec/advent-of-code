@@ -1,6 +1,5 @@
+import { getSplitInput } from '#lib/input';
 import { sum } from 'es-toolkit';
-
-import { getSplitInput } from './util/input.ts';
 
 const elves = getSplitInput('\n\n')
   .map(group => group.trim().split('\n')

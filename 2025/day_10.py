@@ -4,15 +4,14 @@ from itertools import combinations
 from math import inf
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day10(Solver):
     input: list[str]
 
     def __init__(self) -> None:
-        self.input = Input(10).parse_as_lines()
+        self.input = Input().parse_as_lines()
 
     def parse_line(self, line: str):
         state_match = re.search(r"\[(.*?)\]", line)

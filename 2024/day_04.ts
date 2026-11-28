@@ -1,4 +1,4 @@
-import { getInputMatrix } from './utils/input.ts';
+import { getInputMatrix } from '#lib/input';
 
 type Matrix = string[][];
 

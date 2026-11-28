@@ -1,4 +1,4 @@
-import { getSplitInput } from './util/input.ts';
+import { getSplitInput } from '#lib/input';
 
 let cardScores: Record<string, number> = {
   X: 1,

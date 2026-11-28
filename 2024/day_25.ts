@@ -1,5 +1,5 @@
-import { rotate, rotateCounter } from './utils/array.ts';
-import { getSplitInput } from './utils/input.ts';
+import { rotate, rotateCounter } from '#lib/array';
+import { getSplitInput } from '#lib/input';
 
 const parseInput = () => {
   const schematics = getSplitInput('\n\n');

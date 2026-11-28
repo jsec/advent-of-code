@@ -1,6 +1,7 @@
+import { getSplitInput } from '#lib/input';
+
 import { Computer } from './intcode/computer.ts';
 import { cartesianProduct } from './util/array.ts';
-import { getSplitInput } from './util/input.ts';
 import { range } from './util/loop.ts';
 
 const p1 = (program: number[]): number => new Computer()

@@ -1,5 +1,5 @@
-import { moveItem } from './utils/array.ts';
-import { getSplitInput } from './utils/input.ts';
+import { moveItem } from '#lib/array';
+import { getSplitInput } from '#lib/input';
 
 const [rules, updatePages] = getSplitInput('\n\n');
 

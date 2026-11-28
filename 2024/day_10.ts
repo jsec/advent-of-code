@@ -1,8 +1,8 @@
-import type { Coordinate } from './utils/types.ts';
+import type { Coordinate } from '#lib/types';
 
-import { getNumberMatrix } from './utils/input.ts';
-import { sum } from './utils/math.ts';
-import { Matrix } from './utils/matrix.ts';
+import { getNumberMatrix } from '#lib/input';
+import { sum } from '#lib/math';
+import { Matrix } from '#lib/matrix';
 
 const walk = (matrix: Matrix<number>, head: Coordinate, p1 = true) => {
   const queue = [head];

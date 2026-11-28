@@ -1,4 +1,4 @@
-import { getSplitInput } from './utils/input.ts';
+import { getSplitInput } from '#lib/input';
 
 type OP = 'AND' | 'OR' | 'XOR';
 

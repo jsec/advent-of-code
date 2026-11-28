@@ -1,5 +1,5 @@
-import { getSplitInput } from './utils/input.ts';
-import { VM } from './utils/vm.ts';
+import { getSplitInput } from '#lib/input';
+import { VM } from '#lib/vm';
 
 const parseInput = () => {
   const [registersStr, programStr] = getSplitInput('\n\n');

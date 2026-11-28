@@ -1,9 +1,8 @@
+import type { Coordinate } from '#lib/types';
+
+import { createArray, print2d } from '#lib/array';
+import { getInputLines } from '#lib/input';
 import readline from 'readline-sync';
-
-import type { Coordinate } from './utils/types.ts';
-
-import { createArray, print2d } from './utils/array.ts';
-import { getInputLines } from './utils/input.ts';
 
 interface Robot {
   dx: number;

@@ -1,7 +1,6 @@
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day12(Solver):
@@ -9,7 +8,7 @@ class Day12(Solver):
     regions: list[tuple[int, int, list[int]]]
 
     def __init__(self) -> None:
-        blocks = Input(12).split_by_delimiter("\n\n")
+        blocks = Input().split_by_delimiter("\n\n")
 
         self.shape_sizes = [block.count("#") for block in blocks[:-1]]
         self.regions = []

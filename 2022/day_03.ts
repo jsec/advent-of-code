@@ -1,5 +1,5 @@
-import { chunk } from './util/array.ts';
-import { getInputLines } from './util/input.ts';
+import { getInputLines } from '#lib/input';
+import { chunk } from 'es-toolkit';
 
 let alphabet = 'abcdefghijklmnopqrstuvwxyz';
 alphabet += alphabet.toUpperCase();

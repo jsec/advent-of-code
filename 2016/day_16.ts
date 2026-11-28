@@ -1,5 +1,6 @@
+import { getInput } from '#lib/input';
+
 import { chunk } from './util/array.ts';
-import { getInput } from './util/input.ts';
 
 const generate = (data: string, desiredLength: number): string => {
   while (data.length < desiredLength) {

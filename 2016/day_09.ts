@@ -1,4 +1,4 @@
-import { getInput } from './util/input.ts';
+import { getInput } from '#lib/input';
 
 const p1 = (input: string): number => {
   let i = 0;

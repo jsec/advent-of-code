@@ -1,9 +1,8 @@
 from itertools import combinations, compress, starmap
 from typing import override
 
+from aoc import Input, Solver
 from shapely import Polygon, box
-from util.input import Input
-from util.solver import Solver
 
 
 class Day9(Solver):
@@ -11,7 +10,7 @@ class Day9(Solver):
 
     def __init__(self) -> None:
         self.tiles = []
-        for line in Input(9).parse_as_lines():
+        for line in Input().parse_as_lines():
             x, y = line.split(",")
             self.tiles.append((int(x), int(y)))
 

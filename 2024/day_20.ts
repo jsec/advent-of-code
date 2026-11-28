@@ -1,10 +1,9 @@
+import type { Coordinate } from '#lib/types';
+
+import { getInputMatrix } from '#lib/input';
+import { manhattan, Matrix } from '#lib/matrix';
+import { StringSet } from '#lib/string-set';
 import Queue from 'yocto-queue';
-
-import type { Coordinate } from './utils/types.ts';
-
-import { getInputMatrix } from './utils/input.ts';
-import { manhattan, Matrix } from './utils/matrix.ts';
-import { StringSet } from './utils/string-set.ts';
 
 type Node = { distance: number } & Coordinate;
 

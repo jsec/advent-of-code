@@ -1,5 +1,6 @@
+import { getInputLines } from '#lib/input';
+
 import { chunk, permutations, zip } from './util/array.ts';
-import { getInputLines } from './util/input.ts';
 
 const isValid = (arr: number[]): boolean => permutations(arr).every(a => a[0]! + a[1]! > a[2]!);
 

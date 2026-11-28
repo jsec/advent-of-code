@@ -1,5 +1,19 @@
-import { getInput } from './util/input.ts';
-import { TreeNode } from './util/tree.ts';
+import { getInput } from '#lib/input';
+
+interface ITreeNode {
+  children: ITreeNode[];
+  parent: ITreeNode | undefined;
+}
+
+class TreeNode implements ITreeNode {
+  public children: ITreeNode[];
+  public parent: ITreeNode | undefined;
+
+  constructor(parent: ITreeNode | undefined) {
+    this.parent = parent;
+    this.children = [];
+  }
+}
 
 interface Command {
   children?: string[];

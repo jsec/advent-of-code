@@ -1,5 +1,6 @@
+import { getInput } from '#lib/input';
+
 import { pairwise } from './util/array.ts';
-import { getInput } from './util/input.ts';
 import { range } from './util/loop.ts';
 
 const isValid = (password: string, p2 = false): boolean => {

@@ -1,5 +1,5 @@
-import { sortArray } from './util/array.ts';
-import { getInputLines } from './util/input.ts';
+import { sortArray } from '#lib/array';
+import { getInputLines } from '#lib/input';
 
 const getAssignments = (line: string): number[][] => {
   const assignments: number[][] = [];

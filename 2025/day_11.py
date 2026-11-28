@@ -1,8 +1,7 @@
 from functools import cache
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day11(Solver):
@@ -11,7 +10,7 @@ class Day11(Solver):
     def __init__(self) -> None:
         self.nodes = {}
 
-        for line in Input(11).parse_as_lines():
+        for line in Input().parse_as_lines():
             node, connections = line.split(":")
             self.nodes[node] = connections.strip().split()
 

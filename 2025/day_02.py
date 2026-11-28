@@ -1,8 +1,7 @@
 from re import match
 from typing import override
 
-from util.input import Input
-from util.solver import Solver
+from aoc import Input, Solver
 
 
 class Day2(Solver):
@@ -11,7 +10,7 @@ class Day2(Solver):
     def __init__(self) -> None:
         self.ranges = []
 
-        for i in Input(2).split_by_delimiter(","):
+        for i in Input().split_by_delimiter(","):
             [x, y] = i.strip().split("-")
             self.ranges.append((int(x), int(y)))
 

@@ -1,6 +1,5 @@
+import { getInputLines } from '#lib/input';
 import { range } from 'remeda';
-
-import { getInputLines } from './util/input.ts';
 
 interface Technique {
   type: string;
