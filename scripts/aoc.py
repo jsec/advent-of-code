@@ -4,6 +4,7 @@ Usage:
     aoc.py day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
     aoc.py day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
     aoc.py new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
+    aoc.py fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
 """
 
 import os
@@ -149,6 +150,7 @@ def build_parser() -> ArgumentParser:
         "new", parents=[puzzle_args], help="create a day from a template"
     )
     new_command.add_argument("--lang", choices=["py", "ts"], default="py")
+    commands.add_parser("fetch", parents=[puzzle_args], help="download a day's input")
     return parser
 
 
@@ -157,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "day":
             return run_day(args.year, args.day, args.example)
+        if args.command == "fetch":
+            input_path = ensure_input(args.year, args.day)
+            print(f"input at {input_path.relative_to(REPO_ROOT)}")
+            return 0
         solution = new_day(args.year, args.day, args.lang)
     except AocError as error:
         print(f"error: {error}", file=sys.stderr)
