@@ -8,13 +8,13 @@ pnpm = "11"
 _.file = ".env"
 
 [tasks]
-day = "uv run python scripts/aoc.py day"
-new = "uv run python scripts/aoc.py new"
-fetch = "uv run python scripts/aoc.py fetch"
+day = "uv run aoc day"
+new = "uv run aoc new"
+fetch = "uv run aoc fetch"
 lint = [
   "uv run ruff check",
   "uv run ruff format --check",
-  "uv run pyrefly check 20?? scripts lib templates",
+  "uv run pyrefly check 20?? lib templates",
   "pnpm eslint .",
   "pnpm tsc",
 ]

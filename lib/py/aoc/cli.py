@@ -1,10 +1,10 @@
 """Run or create Advent of Code solutions.
 
 Usage:
-    aoc.py day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
-    aoc.py day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
-    aoc.py new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
-    aoc.py fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
+    aoc day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
+    aoc day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
+    aoc new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
+    aoc fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
 """
 
 import os
@@ -18,7 +18,7 @@ from aocd.examples import Example
 from aocd.exceptions import AocdError
 from aocd.models import Puzzle
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[3]
 INPUTS_DIR = REPO_ROOT / "inputs"
 TEMPLATES_DIR = REPO_ROOT / "templates"
 
@@ -103,7 +103,6 @@ def run_day(year: int, day: int, example_number: int | None) -> int:
     else:
         input_path, example = download_example(year, day, example_number)
 
-    # The command is a RUNNERS entry plus a solution file found in this repo.
     completed = subprocess.run(  # noqa: S603
         [*runner, str(solution)],
         cwd=REPO_ROOT,

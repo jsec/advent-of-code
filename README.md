@@ -29,16 +29,30 @@ pnpm install
 echo "AOC_SESSION=<your adventofcode.com session cookie>" > .env
 ```
 
+`aoc` is installed into `.venv/bin`. It's on your PATH inside the repo when mise's `python.uv_venv_auto` setting is on; otherwise use `uv run aoc`.
+
 Run a day (downloads its input to `inputs/YYYY/day_NN.txt` the first time):
 
 ```bash
-mise run day 2024 5
+aoc day 2024 5
+```
+
+Run a day on example N (default 1) from the puzzle page, and print the expected answers:
+
+```bash
+aoc day 2024 5 --example
+```
+
+Download a day's input without running anything:
+
+```bash
+aoc fetch 2026 1
 ```
 
 Start a new day from a template (`--lang py|ts`, defaults to `py`):
 
 ```bash
-mise run new 2026 1 --lang ts
+aoc new 2026 1 --lang ts
 ```
 
 New days import shared helpers from `lib/py/aoc` (`from aoc import Input, Solver`) or `lib/ts` (`import { getInputLines } from '#lib/input'`).

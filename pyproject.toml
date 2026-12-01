@@ -13,6 +13,9 @@ dependencies = [
     "advent-of-code-data",
 ]
 
+[project.scripts]
+aoc = "aoc.cli:main"
+
 [dependency-groups]
 dev = ["pyrefly", "ruff", "types-networkx", "types-shapely"]
 
