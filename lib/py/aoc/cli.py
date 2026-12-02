@@ -70,8 +70,9 @@ def ensure_input(year: int, day: int) -> Path:
 def download_example(year: int, day: int, number: int) -> tuple[Path, Example]:
     """aocd-example-parser has a table of where the example is on each puzzle's page.
     For puzzles missing from that table, such as ones released after the installed
-    version, it guesses, so the example can be wrong or missing. The part 2 example
-    only appears once part 1 is solved.
+    version, it guesses, so the example can be wrong or missing. The part 2 answer
+    only appears once part 1 is solved. A guessed example uses part 1's input, so its
+    part 2 answer may not match it.
     """
     try:
         examples = Puzzle(year=year, day=day).examples
@@ -103,12 +104,15 @@ def run_day(year: int, day: int, example_number: int | None) -> int:
     else:
         input_path, example = download_example(year, day, example_number)
 
-    completed = subprocess.run(  # noqa: S603
-        [*runner, str(solution)],
-        cwd=REPO_ROOT,
-        env={**os.environ, "AOC_INPUT": str(input_path)},
-        check=False,
-    )
+    try:
+        completed = subprocess.run(  # noqa: S603
+            [*runner, str(solution)],
+            cwd=REPO_ROOT,
+            env={**os.environ, "AOC_INPUT": str(input_path)},
+            check=False,
+        )
+    except FileNotFoundError as error:
+        raise AocError(f"could not run {runner[0]}: {error}") from error
     if example is not None:
         print(f"[EXPECTED 1] -  {example.answer_a or 'unknown'}")
         print(f"[EXPECTED 2] -  {example.answer_b or 'unknown'}")
@@ -154,7 +158,12 @@ def build_parser() -> ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    # Advent of Code has 12 puzzles a year from 2025 on, 25 before that.
+    last_day = 12 if args.year >= 2025 else 25
+    if not 1 <= args.day <= last_day:
+        parser.error(f"{args.year} only has days 1 to {last_day}")
     try:
         if args.command == "day":
             return run_day(args.year, args.day, args.example)
