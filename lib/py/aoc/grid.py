@@ -41,6 +41,16 @@ class Grid:
 
         raise Exception("Value could not be found")
 
+    def find_all(self, target: str):
+        locations = []
+
+        for row_idx, row in enumerate(self.data):
+            for col_idx, value in enumerate(row):
+                if value == target:
+                    locations.append((row_idx, col_idx))
+
+        return locations
+
     def print(self):
         for row in self.data:
             for column in row:
