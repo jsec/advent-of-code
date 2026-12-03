@@ -8,9 +8,9 @@ pnpm = "11"
 _.file = ".env"
 
 [tasks]
-day = "uv run aoc day"
-new = "uv run aoc new"
-fetch = "uv run aoc fetch"
+day = "uv run advent day"
+new = "uv run advent new"
+fetch = "uv run advent fetch"
 lint = [
   "uv run ruff check",
   "uv run ruff format --check",

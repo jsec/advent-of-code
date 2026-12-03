@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-aoc = "aoc.cli:main"
+advent = "aoc.cli:main"
 
 [dependency-groups]
 dev = ["pyrefly", "ruff", "types-networkx", "types-shapely"]

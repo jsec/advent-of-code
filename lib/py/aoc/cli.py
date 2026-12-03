@@ -1,10 +1,10 @@
 """Run or create Advent of Code solutions.
 
 Usage:
-    aoc day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
-    aoc day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
-    aoc new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
-    aoc fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
+    advent day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
+    advent day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
+    advent new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
+    advent fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
 """
 
 import os
