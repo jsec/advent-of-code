@@ -11,6 +11,7 @@ _.file = ".env"
 day = "uv run advent day"
 new = "uv run advent new"
 fetch = "uv run advent fetch"
+update-examples = "uv sync --upgrade-package aocd-example-parser"
 lint = [
   "uv run ruff check",
   "uv run ruff format --check",
