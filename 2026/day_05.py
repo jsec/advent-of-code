@@ -5,8 +5,7 @@ from aoc import Input, Solver
 
 class Day5(Solver):
     def __init__(self) -> None:
-        buttons = Input().input.replace("[", "").replace("]", "").split()
-        self.input = [self.parse(button) for button in buttons]
+        self.input = Input().input.replace("[", "").replace("]", "").split()
 
     def parse(self, button: str) -> tuple:
         if "->" in button:
@@ -21,24 +20,19 @@ class Day5(Solver):
 
         return ("add", button)
 
-    def press(self, button: tuple, value: int) -> int:
-        match button:
-            case ("add", a):
-                return int(f"{value}{a}")
-            case ("*", a):
-                return value * a
-            case ("/", a):
-                return value // a
-            case ("->", a, b):
-                return int(f"{value}".replace(a, b))
-            case ("oct",):
-                return int(f"{value:o}")
-            case ("bksp",):
-                if value < 10:
-                    return 0
-                return int(f"{value}"[:-1])
-
-        raise Exception("you dun goofed")
+    def press(self, button: str, value: int) -> int:
+        if button == "oct":
+            return int(f"{value:o}")
+        if button == "bksp":
+            return int(f"{value}"[:-1] or 0)
+        if "->" in button:
+            a, b = button.split("->")
+            return int(f"{value}".replace(a, b))
+        if button[0] == "*":
+            return value * int(button[1:])
+        if button[0] == "/":
+            return value // int(button[1:])
+        return int(f"{value}{button}")
 
     def solve_part_1(self) -> int:
         combos = itertools.product(self.input, repeat=3)
@@ -55,7 +49,19 @@ class Day5(Solver):
         return sum(result)
 
     def solve_part_2(self) -> int:
-        return 0
+        result = set()
+        values = [0]
+
+        while len(values) > 0:
+            value = values.pop()
+            for button in self.input:
+                new = self.press(button, value)
+
+                if new not in result and new < 10000:
+                    result.add(new)
+                    values.append(new)
+
+        return sum(result)
 
 
 if __name__ == "__main__":
