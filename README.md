@@ -11,7 +11,7 @@ Some of them have been cleaned up and optimized. Some are ugly and convoluted. I
 - 2023 (Python) - 50
 - 2022 (TypeScript) - 18
 - 2021 (JavaScript) - 22
-- 2020 (Go) - 11
+- 2020 (Python) - 12
 - 2019 (TypeScript) - 15
 - 2018 (JavaScript) - 22
 - 2017 (Python) - 26
