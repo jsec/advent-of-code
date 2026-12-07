@@ -17,6 +17,7 @@ from aocd import get_data
 from aocd.examples import Example
 from aocd.exceptions import AocdError
 from aocd.models import Puzzle
+from aocd_example_parser.extraction import _locators
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INPUTS_DIR = REPO_ROOT / "inputs"
@@ -114,8 +115,9 @@ def run_day(year: int, day: int, example_number: int | None) -> int:
     except FileNotFoundError as error:
         raise AocError(f"could not run {runner[0]}: {error}") from error
     if example is not None:
-        print(f"[EXPECTED 1] -  {example.answer_a or 'unknown'}")
-        print(f"[EXPECTED 2] -  {example.answer_b or 'unknown'}")
+        label = "" if f"{year}/{day:02}" in _locators() else " (guessed)"
+        for part, answer in enumerate([example.answer_a, example.answer_b], start=1):
+            print(f"[EXPECTED {part}] -  {answer + label if answer else 'unknown'}")
     return completed.returncode
 
 
