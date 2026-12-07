@@ -30,3 +30,10 @@ def interior_points(vertices: list[Point]) -> int:
     The vertices can be every point along the loop or only the corners.
     """
     return int(polygon_area(vertices) - boundary_points(vertices) / 2 + 1)
+
+
+def halfway(a: Point, b: Point) -> Point:
+    x = (a[0] + b[0]) // 2
+    y = (a[1] + b[1]) // 2
+
+    return (x, y)
