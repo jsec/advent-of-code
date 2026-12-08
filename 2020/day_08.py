@@ -5,15 +5,17 @@ class Day8(Solver):
     def __init__(self) -> None:
         self.input = Input().parse_as_lines()
 
-    def solve_part_1(self) -> int:
+    def has_loop(self, instructions: list[str]) -> tuple[bool, int]:
         seen = set()
         result = 0
         pointer = 0
 
-        instruction = self.input[pointer]
+        while pointer != len(instructions):
+            if pointer in seen:
+                return True, result
 
-        while pointer not in seen:
             seen.add(pointer)
+            instruction = instructions[pointer]
             op, value = instruction.split(" ")
 
             match op:
@@ -25,12 +27,27 @@ class Day8(Solver):
                 case "jmp":
                     pointer += int(value)
 
-            instruction = self.input[pointer]
+        return False, result
 
+    def solve_part_1(self) -> int:
+        _, result = self.has_loop(self.input)
         return result
 
-    def solve_part_2(self) -> int:
-        return 0
+    def solve_part_2(self):
+        for idx, inst in enumerate(self.input):
+            instructions = self.input.copy()
+
+            if inst.startswith("jmp"):
+                instructions[idx] = inst.replace("jmp", "nop")
+            if inst.startswith("nop"):
+                instructions[idx] = inst.replace("nop", "jmp")
+
+            is_loop, result = self.has_loop(instructions)
+
+            if not is_loop:
+                return result
+
+        return None
 
 
 if __name__ == "__main__":
