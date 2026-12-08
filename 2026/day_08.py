@@ -1,3 +1,5 @@
+import math
+
 from aoc import Input, Solver
 
 
@@ -20,7 +22,26 @@ class Day8(Solver):
         return seed[self.start - 1 : self.start + self.length - 1]
 
     def solve_part_2(self) -> str:
-        return ""
+        password = ""
+
+        for i in range(self.length):
+            position = self.start + 100000000000000 + i
+
+            while position > len(self.seed):
+                length = position - len(self.seed)
+                step = math.isqrt(2 * length)
+                total_chars = step * (step + 1) // 2
+                if total_chars < length:
+                    step += 1
+
+                total_chars = ((step - 1) * step) // 2
+
+                copy_position = length - total_chars
+                position = 2 * step - copy_position
+
+            password += self.seed[position - 1]
+
+        return password
 
 
 if __name__ == "__main__":
