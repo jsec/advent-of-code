@@ -34,13 +34,13 @@ echo "AOC_SESSION=<your adventofcode.com session cookie>" > .env
 Run a day (downloads its input to `inputs/YYYY/day_NN.txt` the first time):
 
 ```bash
-advent day 2024 5
+advent run 2024 5
 ```
 
 Run a day on example N (default 1) from the puzzle page, and print the expected answers:
 
 ```bash
-advent day 2024 5 --example
+advent run 2024 5 --example
 ```
 
 Download a day's input without running anything:

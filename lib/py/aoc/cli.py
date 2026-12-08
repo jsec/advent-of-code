@@ -1,8 +1,8 @@
 """Run or create Advent of Code solutions.
 
 Usage:
-    advent day YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
-    advent day YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
+    advent run YEAR DAY                Run YEAR/day_NN.*, downloading its input first if needed.
+    advent run YEAR DAY --example [N]  Run it on example N (default 1) from the puzzle page.
     advent new YEAR DAY [--lang ts]    Create YEAR/day_NN.{py,ts} from templates/.
     advent fetch YEAR DAY              Download the input to inputs/YEAR/day_NN.txt.
 """
@@ -140,10 +140,10 @@ def build_parser() -> ArgumentParser:
 
     parser = ArgumentParser(description="Run or create Advent of Code solutions.")
     commands = parser.add_subparsers(dest="command", required=True)
-    day_command = commands.add_parser(
-        "day", parents=[puzzle_args], help="run a day's solution"
+    run_command = commands.add_parser(
+        "run", parents=[puzzle_args], help="run a day's solution"
     )
-    day_command.add_argument(
+    run_command.add_argument(
         "--example",
         type=int,
         nargs="?",
@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= args.day <= last_day:
         parser.error(f"{args.year} only has days 1 to {last_day}")
     try:
-        if args.command == "day":
+        if args.command == "run":
             return run_day(args.year, args.day, args.example)
         if args.command == "fetch":
             input_path = ensure_input(args.year, args.day)

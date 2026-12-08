@@ -8,7 +8,7 @@ pnpm = "11"
 _.file = ".env"
 
 [tasks]
-day = "uv run advent day"
+day = "uv run advent run"
 new = "uv run advent new"
 fetch = "uv run advent fetch"
 update-examples = "uv sync --upgrade-package aocd-example-parser"
