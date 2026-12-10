@@ -56,3 +56,6 @@ class Grid:
             for column in row:
                 print(f"{column}", end="")
             print()
+
+    def count(self, value: str) -> int:
+        return sum(row.count(value) for row in self.data)
