@@ -17,13 +17,14 @@ class Grid:
 
         return not (y < 0 or y >= self.width)
 
-    def neighbors(self, x: int, y: int):
+    def neighbors(self, x: int, y: int, diagonals: bool = True):
         neighbors: list[tuple[int, int]] = []
 
-        candidates = ((t[0] + x, t[1] + y) for t in neighbor_map)
-        for cx, cy in candidates:
-            if self.in_bounds(cx, cy):
-                neighbors.append((cx, cy))
+        for dx, dy in neighbor_map:
+            if not diagonals and dx != 0 and dy != 0:
+                continue
+            if self.in_bounds(x + dx, y + dy):
+                neighbors.append((x + dx, y + dy))
 
         return neighbors
 

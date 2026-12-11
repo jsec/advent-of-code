@@ -14,6 +14,12 @@ class Input:
     def parse_as_grid(self) -> list[list[str]]:
         return [list(line) for line in self.parse_as_lines()]
 
+    def parse_as_grids(self) -> list[list[list[str]]]:
+        return [
+            [list(line) for line in block.splitlines()]
+            for block in self.input.strip().split("\n\n")
+        ]
+
     def parse_as_number_grid(self) -> list[list[int]]:
         return [[int(char) for char in line] for line in self.parse_as_lines()]
 
