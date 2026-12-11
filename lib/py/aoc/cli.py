@@ -25,7 +25,7 @@ TEMPLATES_DIR = REPO_ROOT / "templates"
 
 RUNNERS: dict[str, list[str]] = {
     ".py": [sys.executable],
-    ".ts": ["pnpm", "tsx"],
+    ".ts": ["node"],
     ".js": ["node"],
 }
 
@@ -68,12 +68,15 @@ def ensure_input(year: int, day: int) -> Path:
     return input_path
 
 
-def download_example(year: int, day: int, number: int) -> tuple[Path, Example]:
+def download_example(year: int, day: int, number: int) -> tuple[Path, Example | None]:
     """aocd-example-parser has a table of where the example is on each puzzle's page.
     For puzzles missing from that table, such as ones released after the installed
     version, it guesses, so the example can be wrong or missing. The part 2 answer
     only appears once part 1 is solved. A guessed example uses part 1's input, so its
     part 2 answer may not match it.
+
+    If aocd finds no example with this number but the example file already exists,
+    that file is used and there are no expected answers.
     """
     try:
         examples = Puzzle(year=year, day=day).examples
@@ -81,16 +84,15 @@ def download_example(year: int, day: int, number: int) -> tuple[Path, Example]:
         raise AocError(
             f"could not download {year}/{day_name(day)} examples: {error}"
         ) from error
-    if not 1 <= number <= len(examples):
-        raise AocError(
-            f"{year}/{day_name(day)} has {len(examples)} examples, not {number}"
-        )
-
-    example = examples[number - 1]
     path = INPUTS_DIR / str(year) / f"{day_name(day)}.example_{number}.txt"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(example.input_data)
-    return path, example
+    if 1 <= number <= len(examples):
+        example = examples[number - 1]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(example.input_data)
+        return path, example
+    if path.exists():
+        return path, None
+    raise AocError(f"{year}/{day_name(day)} has {len(examples)} examples, not {number}")
 
 
 def run_day(year: int, day: int, example_number: int | None) -> int:
@@ -116,7 +118,7 @@ def run_day(year: int, day: int, example_number: int | None) -> int:
         raise AocError(f"could not run {runner[0]}: {error}") from error
     if example is not None:
         label = "" if f"{year}/{day:02}" in _locators() else " (guessed)"
-        for part, answer in enumerate([example.answer_a, example.answer_b], start=1):
+        for part, answer in enumerate(example.answers, start=1):
             print(f"[EXPECTED {part}] -  {answer + label if answer else 'unknown'}")
     return completed.returncode
 
@@ -159,9 +161,9 @@ def build_parser() -> ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def main() -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args()
     # Advent of Code has 12 puzzles a year from 2025 on, 25 before that.
     last_day = 12 if args.year >= 2025 else 25
     if not 1 <= args.day <= last_day:
@@ -172,12 +174,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "fetch":
             input_path = ensure_input(args.year, args.day)
             print(f"input at {input_path.relative_to(REPO_ROOT)}")
-            return 0
-        solution = new_day(args.year, args.day, args.lang)
+        else:
+            solution = new_day(args.year, args.day, args.lang)
+            print(f"created {solution.relative_to(REPO_ROOT)}")
     except AocError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(f"created {solution.relative_to(REPO_ROOT)}")
     return 0
 
 
