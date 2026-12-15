@@ -1,3 +1,5 @@
+from collections import deque
+
 neighbor_map = [(-1, -1), (-1, 1), (1, -1), (1, 1), (-1, 0), (0, -1), (0, 1), (1, 0)]
 
 
@@ -60,3 +62,18 @@ class Grid:
 
     def count(self, value: str) -> int:
         return sum(row.count(value) for row in self.data)
+
+    def bfs(
+        self, starts: list[tuple[int, int]], wall: str = "#"
+    ) -> dict[tuple[int, int], int]:
+        distances = dict.fromkeys(starts, 0)
+        queue = deque(starts)
+
+        while queue:
+            x, y = queue.popleft()
+            for nx, ny in self.neighbors(x, y, diagonals=False):
+                if self.at(nx, ny) != wall and (nx, ny) not in distances:
+                    distances[(nx, ny)] = distances[(x, y)] + 1
+                    queue.append((nx, ny))
+
+        return distances
