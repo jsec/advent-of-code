@@ -10,9 +10,9 @@ class Solver(ABC):
         print("[PART 2] - ", p2)
 
     @abstractmethod
-    def solve_part_1(self) -> int | str | None:
+    def solve_part_1(self) -> int | str | float | None:
         raise NotImplementedError
 
     @abstractmethod
-    def solve_part_2(self) -> int | str | None:
+    def solve_part_2(self) -> int | str | float | None:
         raise NotImplementedError
