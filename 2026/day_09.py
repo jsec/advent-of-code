@@ -26,6 +26,62 @@ connections = {
 }
 
 
+Cells = dict[tuple[int, int], set[str]]
+
+
+def propagate(cells: Cells, to_check: list[tuple[int, int]]) -> bool:
+    while to_check:
+        x, y = to_check.pop()
+
+        for dx, dy in [left, right, down, up]:
+            neighbor = (x + dx, y + dy)
+
+            if neighbor not in cells:
+                cell = (x, y)
+                options = {t for t in cells[cell] if (dx, dy) not in connections[t]}
+            else:
+                cell = neighbor
+                connects = {(dx, dy) in connections[t] for t in cells[(x, y)]}
+                options = {
+                    t for t in cells[cell] if ((-dx, -dy) in connections[t]) in connects
+                }
+
+            if not options:
+                return False
+
+            if options != cells[cell]:
+                cells[cell] = options
+                to_check.append(cell)
+
+    return True
+
+
+def has_early_loop(cells: Cells) -> bool:
+    seen = set()
+
+    for start in cells:
+        if start in seen:
+            continue
+
+        cell = start
+        came_from = None
+        length = 0
+
+        while len(cells[cell]) == 1:
+            seen.add(cell)
+            length += 1
+
+            (trace,) = cells[cell]
+            dx, dy = next(d for d in connections[trace] if d != came_from)
+            cell = (cell[0] + dx, cell[1] + dy)
+            came_from = (-dx, -dy)
+
+            if cell == start:
+                return length < len(cells)
+
+    return False
+
+
 class Day9(Solver):
     def __init__(self) -> None:
         grid = Grid(Input().parse_as_grid())
@@ -87,7 +143,41 @@ class Day9(Solver):
         return result
 
     def solve_part_2(self) -> int:
-        return 0
+        cells: Cells = {}
+        for x, row in enumerate(self.grid.data):
+            for y, value in enumerate(row):
+                if value == ".":
+                    cells[(x, y)] = set(connections)
+                elif value != "#":
+                    cells[(x, y)] = {value}
+
+        propagate(cells, list(cells))
+
+        while any(len(traces) > 1 for traces in cells.values()):
+            changed = False
+
+            for cell in cells:
+                for trace in list(cells[cell]):
+                    if len(cells[cell]) == 1:
+                        break
+
+                    attempt = cells | {cell: {trace}}
+                    if propagate(attempt, [cell]) and not has_early_loop(attempt):
+                        continue
+
+                    cells[cell] = cells[cell] - {trace}
+                    propagate(cells, [cell])
+                    changed = True
+
+            if not changed:
+                raise Exception("you dun goofed")
+
+        result = 0
+        for (x, y), traces in cells.items():
+            (trace,) = traces
+            result += print_times[trace] * (1 + x + 1000 * y)
+
+        return result
 
 
 if __name__ == "__main__":
