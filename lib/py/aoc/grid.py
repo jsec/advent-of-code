@@ -1,3 +1,4 @@
+import copy
 from collections import deque
 
 neighbor_map = [(-1, -1), (-1, 1), (1, -1), (1, 1), (-1, 0), (0, -1), (0, 1), (1, 0)]
@@ -32,6 +33,9 @@ class Grid:
 
     def at(self, x: int, y: int):
         return self.data[x][y]
+
+    def copy(self) -> Grid:
+        return Grid(copy.deepcopy(self.data))
 
     def set(self, x: int, y: int, value: str):
         self.data[x][y] = value
