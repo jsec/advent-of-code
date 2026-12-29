@@ -1,37 +1,48 @@
 import re
 from collections import defaultdict
 
-from util.input import get_split_input
+from aoc import Input, Solver
 
 
 def parse_input():
-    mapping = defaultdict(list)
-    raw_maps, molecule = get_split_input("\n\n")
+    lookup = defaultdict(list)
+    mappings, module = Input().split_by_delimiter("\n\n")
 
-    mappings = [m.split(" => ") for m in raw_maps.split("\n")]
-    for src, rep in mappings:
-        mapping[src].append(rep)
+    for mapping in mappings.split("\n"):
+        target, replacement = mapping.split(" => ")
+        lookup[target].append(replacement)
 
-    return molecule, mapping
-
-
-def p1(molecule, mapping) -> int:
-    unique = set()
-
-    print("mapping:", mapping)
-
-    for key in mapping:
-        idxs = [m.start() for m in re.finditer(key, molecule)]
-
-        for idx in idxs:
-            for replacement in mapping[key]:
-                new_molecule = molecule[:idx] + replacement + molecule[idx + 1 :]
-                print("new molecule:", new_molecule)
-                unique.add(new_molecule)
-
-    return len(unique)
+    return module, lookup
 
 
-molecule, mapping = parse_input()
+class Day19(Solver):
+    def __init__(self) -> None:
+        self.module, self.lookup = parse_input()
 
-print("P1:", p1(molecule, mapping))
+    def run(self, start=None):
+        if not start:
+            start = self.module
+
+        result: set[str] = set()
+
+        for target in self.lookup:
+            replacements = self.lookup[target]
+            matches = [m.span() for m in re.finditer(re.escape(target), start)]
+
+            results = [
+                start[:a] + rep + start[b:] for rep in replacements for a, b in matches
+            ]
+
+            result.update(results)
+
+        return result
+
+    def solve_part_1(self) -> int:
+        return len(self.run())
+
+    def solve_part_2(self) -> int:
+        return 0
+
+
+if __name__ == "__main__":
+    Day19().solve()
