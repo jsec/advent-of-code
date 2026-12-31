@@ -12,7 +12,7 @@ Some of them have been cleaned up and optimized. Some are ugly and convoluted. I
 - 2022 (TypeScript) - 18
 - 2021 (JavaScript) - 22
 - 2020 (Python) - 25
-- 2019 (Python) - 19
+- 2019 (Python) - 21
 - 2018 (JavaScript) - 22
 - 2017 (Python) - 26
 - 2016 (TypeScript) - 29

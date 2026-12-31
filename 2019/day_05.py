@@ -7,12 +7,12 @@ class Day5(Solver):
         self.program = [int(x) for x in Input().split_by_delimiter(",")]
 
     def solve_part_1(self) -> int:
-        vm = VM(program=self.program, input_value=1)
+        vm = VM(self.program, [1])
         vm.run()
         return vm.output
 
     def solve_part_2(self) -> int:
-        vm = VM(program=self.program, input_value=5)
+        vm = VM(self.program, [5])
         vm.run()
         return vm.output
 

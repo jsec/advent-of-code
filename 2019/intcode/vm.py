@@ -1,3 +1,4 @@
+from collections import deque
 from enum import IntEnum
 from typing import assert_never
 
@@ -22,13 +23,15 @@ class Mode(IntEnum):
 class VM:
     _mem: list[int]
     _ptr: int
-    _input: int
+    _input: deque[int]
     _output: int
+    _halted: bool
 
-    def __init__(self, program: list[int], input_value: int = 0):
+    def __init__(self, program: list[int], inputs: list[int]):
         self._mem = program.copy()
         self._ptr = 0
-        self._input = input_value
+        self._input = deque(inputs)
+        self._halted = False
 
     def run(self):  # noqa: C901
         while True:
@@ -40,6 +43,9 @@ class VM:
                 case Opcode.MULT:
                     self._mult()
                 case Opcode.IN:
+                    if len(self._input) == 0:
+                        return
+
                     self._inp()
                 case Opcode.OUT:
                     self._out()
@@ -52,9 +58,13 @@ class VM:
                 case Opcode.EQ:
                     self._eq()
                 case Opcode.HALT:
+                    self._halted = True
                     return
                 case _:
                     assert_never(op)
+
+    def add_input(self, value: int):
+        self._input.append(value)
 
     def read(self, ptr: int) -> int:
         return self._mem[ptr]
@@ -78,7 +88,7 @@ class VM:
 
     def _inp(self):
         target = self._mem[self._ptr + 1]
-        self._mem[target] = self._input
+        self._mem[target] = self._input.popleft()
         self._ptr += 2
 
     def _out(self):
@@ -129,3 +139,7 @@ class VM:
     @property
     def output(self):
         return self._output
+
+    @property
+    def halted(self):
+        return self._halted

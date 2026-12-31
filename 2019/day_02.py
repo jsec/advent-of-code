@@ -9,7 +9,7 @@ class Day2(Solver):
         self.program = [int(x) for x in Input().split_by_delimiter(",")]
 
     def solve_part_1(self) -> int:
-        vm = VM(self.program)
+        vm = VM(self.program, [])
         vm.set(1, 12)
         vm.set(2, 2)
         vm.run()
@@ -20,7 +20,7 @@ class Day2(Solver):
         combos = itertools.product(range(100), repeat=2)
 
         for a, b in combos:
-            vm = VM(self.program)
+            vm = VM(self.program, [])
             vm.set(1, a)
             vm.set(2, b)
             vm.run()
