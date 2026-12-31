@@ -9,12 +9,12 @@ class Day5(Solver):
     def solve_part_1(self) -> int:
         vm = VM(self.program, [1])
         vm.run()
-        return vm.output
+        return vm.outputs[-1]
 
     def solve_part_2(self) -> int:
         vm = VM(self.program, [5])
         vm.run()
-        return vm.output
+        return vm.outputs[-1]
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ class Day7(Solver):
             for phase in phases:
                 amp = VM(self.program, [phase, output])
                 amp.run()
-                output = amp.output
+                output = amp.outputs[-1]
 
             signals.append(output)
 
@@ -35,7 +35,7 @@ class Day7(Solver):
                     amp.add_input(output)
 
                     amp.run()
-                    output = amp.output
+                    output = amp.outputs[-1]
 
             signals.append(output)
 

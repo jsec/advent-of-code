@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 
+type Solution = int | str | float | list[int]
+
 
 class Solver(ABC):
     def solve(self):
@@ -10,9 +12,9 @@ class Solver(ABC):
         print("[PART 2] - ", p2)
 
     @abstractmethod
-    def solve_part_1(self) -> int | str | float | None:
+    def solve_part_1(self) -> Solution:
         raise NotImplementedError
 
     @abstractmethod
-    def solve_part_2(self) -> int | str | float | None:
+    def solve_part_2(self) -> Solution:
         raise NotImplementedError
