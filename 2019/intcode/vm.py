@@ -21,49 +21,24 @@ class Mode(IntEnum):
 
 
 class VM:
-    _mem: list[int]
-    _ptr: int
-    _input: deque[int]
-    _output: int
-    _halted: bool
-
-    def __init__(self, program: list[int], inputs: list[int]):
+    def __init__(self, program: list[int], inputs: list[int]) -> None:
         self._mem = program.copy()
         self._ptr = 0
         self._input = deque(inputs)
+        self._output: int | None = None
         self._halted = False
 
-    def run(self):  # noqa: C901
-        while True:
-            op = Opcode(self._mem[self._ptr] % 100)
+    @property
+    def output(self) -> int:
+        if self._output is None:
+            raise RuntimeError("The VM has not produced any output")
+        return self._output
 
-            match op:
-                case Opcode.ADD:
-                    self._add()
-                case Opcode.MULT:
-                    self._mult()
-                case Opcode.IN:
-                    if len(self._input) == 0:
-                        return
+    @property
+    def halted(self) -> bool:
+        return self._halted
 
-                    self._inp()
-                case Opcode.OUT:
-                    self._out()
-                case Opcode.JMP_TRUE:
-                    self._jmp_if_true()
-                case Opcode.JMP_FALSE:
-                    self._jmp_if_false()
-                case Opcode.LT:
-                    self._lt()
-                case Opcode.EQ:
-                    self._eq()
-                case Opcode.HALT:
-                    self._halted = True
-                    return
-                case _:
-                    assert_never(op)
-
-    def add_input(self, value: int):
+    def add_input(self, value: int) -> None:
         self._input.append(value)
 
     def read(self, ptr: int) -> int:
@@ -72,74 +47,60 @@ class VM:
     def set(self, ptr: int, value: int) -> None:
         self._mem[ptr] = value
 
-    def _add(self):
-        left = self._read_param(1)
-        right = self._read_param(2)
-        target = self.read(self._ptr + 3)
-        self.set(target, left + right)
-        self._ptr += 4
+    def run(self) -> None:
+        while not self._halted:
+            op = Opcode(self.read(self._ptr) % 100)
 
-    def _mult(self):
-        left = self._read_param(1)
-        right = self._read_param(2)
-        target = self.read(self._ptr + 3)
-        self.set(target, left * right)
-        self._ptr += 4
+            match op:
+                case Opcode.ADD | Opcode.MULT | Opcode.LT | Opcode.EQ:
+                    self._compute(op)
+                case Opcode.IN:
+                    if not self._input:
+                        return
+                    target = self.read(self._ptr + 1)
+                    self.set(target, self._input.popleft())
+                    self._ptr += 2
+                case Opcode.OUT:
+                    self._output = self._read_param(1)
+                    self._ptr += 2
+                case Opcode.JMP_TRUE:
+                    self._jump_if(self._read_param(1) != 0)
+                case Opcode.JMP_FALSE:
+                    self._jump_if(self._read_param(1) == 0)
+                case Opcode.HALT:
+                    self._halted = True
+                case _:
+                    assert_never(op)
 
-    def _inp(self):
-        target = self._mem[self._ptr + 1]
-        self._mem[target] = self._input.popleft()
-        self._ptr += 2
-
-    def _out(self):
-        self._output = self._read_param(1)
-        self._ptr += 2
-
-    def _jmp_if_true(self):
-        param = self._read_param(1)
+    def _jump_if(self, condition: bool) -> None:
         target = self._read_param(2)
+        self._ptr = target if condition else self._ptr + 3
 
-        if param != 0:
-            self._ptr = target
-        else:
-            self._ptr += 3
-
-    def _jmp_if_false(self):
-        param = self._read_param(1)
-        target = self._read_param(2)
-
-        if param == 0:
-            self._ptr = target
-        else:
-            self._ptr += 3
-
-    def _lt(self):
+    def _compute(self, op: Opcode) -> None:
         left = self._read_param(1)
         right = self._read_param(2)
+
+        match op:
+            case Opcode.ADD:
+                result = left + right
+            case Opcode.MULT:
+                result = left * right
+            case Opcode.LT:
+                result = int(left < right)
+            case Opcode.EQ:
+                result = int(left == right)
+            case _:
+                raise ValueError(f"Expected a compute opcode, got {op.name}")
+
         target = self.read(self._ptr + 3)
-        self.set(target, 1 if left < right else 0)
+        self.set(target, result)
         self._ptr += 4
 
-    def _eq(self):
-        left = self._read_param(1)
-        right = self._read_param(2)
-        target = self.read(self._ptr + 3)
-        self.set(target, 1 if left == right else 0)
-        self._ptr += 4
-
-    def _read_param(self, n: int):
+    def _read_param(self, n: int) -> int:
         param = self.read(self._ptr + n)
-        mode = self.read(self._ptr) // 10 ** (n + 1) % 10
+        mode = Mode(self.read(self._ptr) // 10 ** (n + 1) % 10)
 
         if mode == Mode.IMMEDIATE:
             return param
 
         return self.read(param)
-
-    @property
-    def output(self):
-        return self._output
-
-    @property
-    def halted(self):
-        return self._halted
